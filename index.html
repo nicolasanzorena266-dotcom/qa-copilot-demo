@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>QA Copilot - Demo de Informes Ejecutivos</title>
+<style>
+:root{
+  --bg:#070515; --panel:#120d28; --panel2:#211246; --text:#f7f2ff;
+  --muted:#c8bddf; --pink:#ff8fb8; --violet:#7b4be8; --violet2:#3b2177;
+  --lime:#ccff00; --cyan:#6cecff; --ok:#59e58f; --danger:#ff5f8f; --line:rgba(255,255,255,.13);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Arial,sans-serif;background:radial-gradient(circle at 20% 10%,rgba(123,75,232,.28),transparent 30%),radial-gradient(circle at 90% 0%,rgba(255,143,184,.12),transparent 34%),var(--bg);color:var(--text)}
+.app{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
+aside{padding:24px 18px;border-right:1px solid var(--line);background:rgba(8,5,22,.72);backdrop-filter:blur(12px)}
+.logo{display:flex;gap:12px;align-items:center;margin-bottom:30px}
+.mark{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,var(--pink),var(--violet));display:grid;place-items:center;font-weight:900}
+.logo b{display:block;font-size:18px}.logo span{font-size:12px;color:var(--muted)}
+nav button{width:100%;border:1px solid transparent;background:transparent;color:var(--muted);padding:13px 14px;border-radius:14px;text-align:left;cursor:pointer;font-weight:700;margin-bottom:8px}
+nav button.active,nav button:hover{color:var(--text);background:rgba(255,143,184,.13);border-color:rgba(255,143,184,.35)}
+main{padding:26px;overflow:auto}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:20px}
+h1,h2,h3{margin:0} h1{font-size:34px;color:var(--pink);font-family:Georgia,serif} h2{font-size:24px;color:var(--pink);font-family:Georgia,serif}
+p{color:var(--muted);line-height:1.5}.pill{padding:9px 14px;border-radius:999px;border:1px solid rgba(204,255,0,.4);color:var(--lime);background:rgba(204,255,0,.08);font-weight:800;white-space:nowrap}
+.grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:18px}.card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+label{font-size:12px;color:var(--muted);display:block;margin:12px 0 7px} select,input{width:100%;background:#090618;color:var(--text);border:1px solid var(--line);border-radius:14px;padding:12px}
+.btn{border:0;border-radius:999px;padding:13px 18px;font-weight:900;cursor:pointer}.primary{background:var(--lime);color:#111}.secondary{background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--line)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}.kpi{padding:16px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid var(--line)}.kpi small{color:var(--muted)}.kpi b{font-size:30px;display:block;margin-top:8px}.bad{color:var(--danger)}.good{color:var(--ok)}
+.table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{padding:11px;border-bottom:1px solid var(--line);text-align:left}.table th{color:var(--muted)}
+.hidden{display:none}
+.deck{display:grid;grid-template-columns:170px 1fr;gap:18px}.thumbs{display:flex;flex-direction:column;gap:10px}.thumb{height:82px;border-radius:14px;background:linear-gradient(135deg,var(--panel2),#120923);border:1px solid var(--line);padding:10px;cursor:pointer;color:var(--muted);font-size:12px}.thumb.active{border-color:var(--pink);color:var(--text);box-shadow:0 0 0 2px rgba(255,143,184,.16)}
+.slide{min-height:540px;border-radius:24px;background:radial-gradient(circle at 70% 10%,rgba(123,75,232,.24),transparent 30%),#09051c;border:1px solid var(--line);padding:42px;position:relative;overflow:hidden}.slide:after{content:"QA Copilot demo";position:absolute;right:24px;bottom:18px;color:#8d80aa;font-size:12px;border:1px solid var(--line);padding:7px 12px;border-radius:999px}
+.slide-title{font-family:Georgia,serif;color:var(--pink);font-size:42px;margin-bottom:22px}.slide-sub{font-size:20px;color:#e9e0ff;max-width:760px}.metric-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:30px;margin-top:48px}.metric{text-align:center}.metric b{font-family:Georgia,serif;font-size:64px}.metric span{display:block;font-weight:800;margin-top:8px}.metric small{display:block;color:var(--muted);margin-top:8px}
+.bars{margin-top:20px}.barrow{display:grid;grid-template-columns:190px 1fr 60px;gap:12px;align-items:center;margin:14px 0}.bar{height:28px;background:rgba(255,255,255,.08);border-radius:8px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--violet2),var(--violet),#b69cff)}
+.callouts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:32px}.callout{background:rgba(123,75,232,.28);border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:22px}.callout h3{color:var(--pink);font-family:Georgia,serif;margin-bottom:10px}
+.bullets{font-size:20px;line-height:1.75}.bullets li{margin-bottom:10px}.quote{border-left:4px solid var(--violet);padding-left:24px;font-size:22px;line-height:1.55;color:#eee7ff}.plan{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:28px;border:1px solid var(--line);border-radius:16px;overflow:hidden}.plan div{background:rgba(123,75,232,.28);padding:22px;border-right:1px solid var(--line)}.plan div:last-child{border-right:0}.wide{grid-column:1/3;border-top:1px solid var(--line)!important}
+.chat{display:flex;flex-direction:column;gap:10px;max-height:390px;overflow:auto}.msg{padding:12px 14px;border-radius:16px;max-width:86%;line-height:1.45}.bot{background:rgba(123,75,232,.18);border:1px solid rgba(123,75,232,.35)}.user{background:rgba(204,255,0,.12);border:1px solid rgba(204,255,0,.3);align-self:flex-end}
+@media(max-width:950px){.app{grid-template-columns:1fr}aside{display:none}.grid,.deck,.callouts{grid-template-columns:1fr}.kpis,.metric-grid{grid-template-columns:repeat(2,1fr)}.slide{padding:24px}.slide-title{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="logo"><div class="mark">QA</div><div><b>QA Copilot</b><span>Dashboard + informe ejecutivo</span></div></div>
+  <nav>
+    <button class="active" onclick="show('dashboard',this)">📊 Dashboard</button>
+    <button onclick="show('generador',this)">🧠 Generador de informe</button>
+    <button onclick="show('preview',this)">📄 Preview del informe</button>
+    <button onclick="show('copilot',this)">🤖 Consultá al Copilot</button>
+  </nav>
+</aside>
+<main>
+<section id="dashboard">
+  <div class="top"><div><h1>Dashboard inteligente de Calidad</h1><p>El usuario filtra datos de EQA y el Copilot arma un informe ejecutivo visual, no un Word triste con complejo de acta.</p></div><div class="pill">Demo MVP</div></div>
+  <div class="grid">
+    <div class="card">
+      <h3>Filtros</h3>
+      <label>Cuenta / Servicio</label><select id="cuenta"><option>Telecom SMB</option><option>Novo Nordisk</option><option>Galicia</option><option>Pickit</option></select>
+      <label>Período</label><select><option>Junio 2026</option><option>Mayo 2026</option><option>Abril 2026</option><option>Q2 2026</option></select>
+      <label>Canal</label><select><option>Todos</option><option>Telefónico</option><option>Digital / WhatsApp</option></select>
+      <label>Criterio evaluado</label><select><option>Incentivo digital</option><option>Resolución</option><option>Empatía</option><option>Registro correcto</option></select>
+      <div class="actions"><button class="btn primary" onclick="simular()">Aplicar filtros</button><button class="btn secondary" onclick="showById('preview')">Ver informe generado</button></div>
+    </div>
+    <div class="card">
+      <h3>Resultado del análisis</h3>
+      <div class="kpis">
+        <div class="kpi"><small>Casos válidos</small><b id="m1">77</b></div>
+        <div class="kpi"><small>Cumplimiento</small><b id="m2">36,4%</b></div>
+        <div class="kpi"><small>Canal digital</small><b class="good" id="m3">75%</b></div>
+        <div class="kpi"><small>Canal telefónico</small><b class="bad" id="m4">20%</b></div>
+      </div>
+      <table class="table">
+        <thead><tr><th>Hallazgo</th><th>Lectura IA</th></tr></thead>
+        <tbody>
+          <tr><td>Brecha entre canales</td><td>Digital facilita links y guía en tiempo real.</td></tr>
+          <tr><td>Omisión en voz</td><td>El asesor prioriza resolver y deja afuera educación digital.</td></tr>
+          <tr><td>Oportunidad</td><td>Estandarizar speech de salida.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="generador" class="hidden">
+  <div class="top"><div><h1>Generador de informe ejecutivo</h1><p>El Copilot transforma auditorías + comentarios + glosario en una salida tipo informe visual.</p></div></div>
+  <div class="grid">
+    <div class="card">
+      <h3>Inputs que toma la IA</h3>
+      <table class="table">
+        <tr><td>Base EQA</td><td>Formularios, puntajes, fechas, asesores, canales</td></tr>
+        <tr><td>Comentarios</td><td>Observaciones de analistas</td></tr>
+        <tr><td>Glosario</td><td>Criterios específicos por cuenta</td></tr>
+        <tr><td>Filtro usuario</td><td>Cuenta, período, canal, criterio</td></tr>
+      </table>
+      <div class="actions"><button class="btn primary" onclick="showById('preview')">Generar preview</button></div>
+    </div>
+    <div class="card">
+      <h3>Estructura sugerida del informe</h3>
+      <table class="table">
+        <tr><th>Sección</th><th>Contenido</th></tr>
+        <tr><td>1. Portada</td><td>Título, período, alcance</td></tr>
+        <tr><td>2. Criterios</td><td>Qué se midió y qué se excluyó</td></tr>
+        <tr><td>3. Resultados globales</td><td>Casos, cumplimiento, no cumplimiento</td></tr>
+        <tr><td>4. Comparativos</td><td>Canal, asesor, equipo, campaña</td></tr>
+        <tr><td>5. Fortalezas</td><td>Patrones positivos detectados</td></tr>
+        <tr><td>6. Oportunidades</td><td>Debilidades priorizadas</td></tr>
+        <tr><td>7. Plan de acción</td><td>Objetivo, acción, resultado esperado</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="preview" class="hidden">
+  <div class="top"><div><h1>Preview del informe generado</h1><p>Formato visual tipo deck/documento ejecutivo, descargable en PDF o DOC.</p></div><button class="btn primary" onclick="downloadHTML()">Descargar mockup</button></div>
+  <div class="deck">
+    <div class="thumbs">
+      <div class="thumb active" onclick="slide(0,this)">01 Portada</div>
+      <div class="thumb" onclick="slide(1,this)">02 Criterios</div>
+      <div class="thumb" onclick="slide(2,this)">03 Globales</div>
+      <div class="thumb" onclick="slide(3,this)">04 Canal</div>
+      <div class="thumb" onclick="slide(4,this)">05 Fortalezas</div>
+      <div class="thumb" onclick="slide(5,this)">06 Mejora</div>
+      <div class="thumb" onclick="slide(6,this)">07 Acción</div>
+    </div>
+    <div class="slide" id="slidebox"></div>
+  </div>
+</section>
+
+<section id="copilot" class="hidden">
+  <div class="top"><div><h1>Consultá al Copilot</h1><p>La gracia es que no solo genere el informe: también explica por qué concluyó eso.</p></div></div>
+  <div class="card">
+    <div class="chat" id="chatbox"><div class="msg bot">Cargué el análisis de incentivo digital. Puedo resumir resultados, explicar la brecha entre canales o proponer plan de acción.</div></div>
+    <div class="actions">
+      <button class="btn secondary" onclick="ask('¿Cuál es la lectura principal?')">Lectura principal</button>
+      <button class="btn secondary" onclick="ask('¿Qué pondrías como recomendación?')">Recomendación</button>
+      <button class="btn secondary" onclick="ask('¿Cómo lo dirías ejecutivo?')">Versión ejecutiva</button>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+<script>
+const slides=[
+`<div class="slide-title">Informe de Desempeño:<br>Incentivo Digital</div><div class="slide-sub">Análisis cuantitativo del cumplimiento en la promoción de la App, fortalezas grupales, oportunidades de mejora y comparación entre canales de atención.</div>`,
+`<div class="slide-title">Criterios de Medición</div><div class="callouts"><div class="callout"><h3>¿Qué se midió?</h3><p>Casos con interacciones reales con clientes, excluyendo registros internos o automáticos.</p></div><div class="callout"><h3>Criterio de “Incentivo”</h3><p>Mención orgánica de la App o acompañamiento guiado paso a paso para su adopción.</p></div></div>`,
+`<div class="slide-title">Resultados Globales</div><div class="metric-grid"><div class="metric"><b>77</b><span>Casos válidos</span><small>Total de interacciones analizadas</small></div><div class="metric"><b>28</b><span>Sí incentivó</span><small>Promoción activa de la App</small></div><div class="metric"><b>49</b><span>No incentivó</span><small>Sin promoción digital</small></div><div class="metric"><b>36,4%</b><span>Cumplimiento global</span><small>Digitalización en ambos canales</small></div></div>`,
+`<div class="slide-title">Cumplimiento por Canal</div><div class="bars"><div class="barrow"><b>Canal telefónico</b><div class="bar"><span style="width:20%"></span></div><b>20%</b></div><div class="barrow"><b>Canal digital</b><div class="bar"><span style="width:75%"></span></div><b>75%</b></div><div class="barrow"><b>Mejor desempeño</b><div class="bar"><span style="width:100%"></span></div><b>100%</b></div></div><p>El canal digital alcanza un cumplimiento superior por la posibilidad de enviar links y acompañar al cliente durante la interacción.</p>`,
+`<div class="slide-title">Fortalezas Grupales</div><div class="callouts"><div class="callout"><h3>FCR alto</h3><p>Buen dominio técnico y comercial para resolver gestiones complejas.</p></div><div class="callout"><h3>Retención comercial</h3><p>Proactividad en aplicación de beneficios y descuentos.</p></div><div class="callout"><h3>Coaching digital</h3><p>Asesores que guían paso a paso y logran adopción en tiempo real.</p></div></div>`,
+`<div class="slide-title">Áreas Críticas a Trabajar</div><ul class="bullets"><li>La promoción digital no aparece como hábito obligatorio de cierre.</li><li>El canal telefónico prioriza la urgencia operativa y omite educación digital.</li><li>Existe una brecha clara entre lo que el equipo sabe hacer y lo que efectivamente ejecuta.</li></ul>`,
+`<div class="slide-title">Recomendación Clave</div><div class="quote">El foco no debe ser capacitar sobre cómo usar la App. El foco debe ser construir un hábito mecánico: que cada gestión finalice con una frase de desvío digital.</div><div class="plan"><div><h3>Objetivo</h3><p>Elevar el 36,4% global de digitalización.</p></div><div><h3>Acción</h3><p>Speech obligatorio de desvío digital al cierre.</p></div><div class="wide"><h3>Resultado esperado</h3><p>Adopción de App y reducción de contactos repetitivos.</p></div></div>`
+];
+function show(id,btn){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active')}
+function showById(id){show(id);document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(id==='preview')document.querySelectorAll('nav button')[2].classList.add('active')}
+function slide(i,el){document.getElementById('slidebox').innerHTML=slides[i];document.querySelectorAll('.thumb').forEach(t=>t.classList.remove('active'));el.classList.add('active')}
+function simular(){const c=document.getElementById('cuenta').value; const vals={ "Telecom SMB":["77","36,4%","75%","20%"],"Novo Nordisk":["64","91%","94%","88%"],"Galicia":["102","82%","86%","71%"],"Pickit":["58","78%","81%","69%"]}[c];["m1","m2","m3","m4"].forEach((id,i)=>document.getElementById(id).innerText=vals[i])}
+function ask(q){const box=document.getElementById('chatbox');box.innerHTML+=`<div class="msg user">${q}</div>`;let a="La lectura principal es que el conocimiento existe, pero no está convertido en hábito operativo. El dato fuerte es la brecha entre canal digital y telefónico.";if(q.includes("recomendación"))a="Recomendaría speech obligatorio de cierre, medición semanal por asesor y coaching sobre oportunidad de desvío digital, no sobre uso de la App.";if(q.includes("ejecutivo"))a="El cumplimiento global evidencia una oportunidad concreta de estandarización: el canal digital muestra alta adopción, mientras que el canal telefónico requiere incorporar el incentivo como práctica de cierre.";box.innerHTML+=`<div class="msg bot">${a}</div>`;box.scrollTop=box.scrollHeight}
+function downloadHTML(){alert("Mockup descargable: en una versión real esto exportaría PDF/DOC. Acá mostramos el comportamiento esperado sin prometer magia ilegal.");}
+slide(0,document.querySelector('.thumb'));
+</script>
+</body>
+</html>
