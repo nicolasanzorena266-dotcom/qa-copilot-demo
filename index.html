@@ -4,24 +4,782 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Quality Studio — Prototype</title>
 <style>
-:root{--bg:#070b16;--panel:#0b1222;--card:#0d172b;--line:rgba(133,214,255,.18);--text:#eef7ff;--muted:#93a8c3;--cyan:#4de7ff;--blue:#4f8cff;--violet:#875cff;--pink:#d66cff;--green:#61e7a2;--yellow:#f7c76b;--red:#ff6680;--shadow:0 24px 80px rgba(0,0,0,.38)}*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text);background:radial-gradient(circle at 12% 8%,rgba(77,231,255,.16),transparent 27%),radial-gradient(circle at 82% 10%,rgba(135,92,255,.26),transparent 30%),linear-gradient(135deg,var(--bg),#040711 62%,#08101f)}body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:42px 42px}.app{display:grid;grid-template-columns:1fr 330px;min-height:100vh}main{padding:28px 32px 42px;position:relative;z-index:1}.copilot{position:sticky;top:0;height:100vh;padding:24px 20px;border-left:1px solid var(--line);background:rgba(5,10,22,.68);backdrop-filter:blur(16px);overflow:auto}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.brand{display:flex;align-items:center;gap:14px}.logo{width:46px;height:46px;border-radius:16px;background:linear-gradient(135deg,var(--cyan),var(--violet) 55%,var(--pink));display:grid;place-items:center;color:#06101d;font-weight:1000;box-shadow:0 0 38px rgba(77,231,255,.28)}.brand h1{font-size:20px;margin:0}.brand span{display:block;color:var(--muted);font-size:12px;margin-top:2px}.nav{display:flex;gap:8px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:6px}.nav button{border:0;background:transparent;color:var(--muted);padding:10px 14px;border-radius:999px;font-weight:750;cursor:pointer}.nav button.active,.nav button:hover{background:rgba(77,231,255,.12);color:var(--text)}.context{display:flex;gap:10px}.chip{border:1px solid var(--line);background:rgba(77,231,255,.08);color:#dffaff;border-radius:999px;padding:9px 12px;font-size:12px;font-weight:800}.hero{border:1px solid var(--line);border-radius:30px;padding:34px;background:radial-gradient(circle at top right,rgba(135,92,255,.28),transparent 38%),linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));box-shadow:var(--shadow);overflow:hidden;position:relative}.eyebrow{color:var(--cyan);font-size:13px;text-transform:uppercase;letter-spacing:.16em;font-weight:900}.hero h2{font-size:48px;line-height:1.02;margin:14px 0;max-width:760px}.hero p,p{color:var(--muted);line-height:1.55}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px;max-width:880px}.metric{background:rgba(4,9,20,.58);border:1px solid var(--line);border-radius:20px;padding:18px}.metric b{font-size:30px;display:block}.metric span{font-size:12px;color:var(--muted);font-weight:750}.section{margin-top:22px}.section-title{display:flex;justify-content:space-between;align-items:end;margin:0 0 14px}.section-title h2,h2{font-size:24px;margin:0}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border-radius:24px;padding:22px;box-shadow:0 18px 58px rgba(0,0,0,.26)}.insight{min-height:250px;cursor:pointer;transition:.2s;position:relative;overflow:hidden}.insight:hover{transform:translateY(-4px);border-color:rgba(77,231,255,.48);box-shadow:0 22px 70px rgba(77,231,255,.1)}.insight:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 0%,rgba(77,231,255,.14),transparent 35%);pointer-events:none}.label{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:850;text-transform:uppercase;letter-spacing:.12em}.badge{border-radius:999px;padding:6px 9px;font-size:11px;border:1px solid rgba(153,105,255,.26);color:#eadfff;background:rgba(135,92,255,.13);letter-spacing:0;text-transform:none}.insight h3{font-size:32px;margin:18px 0 8px}.insight h3 small{font-size:16px;color:var(--muted)}.impact{display:flex;gap:8px;margin-top:18px;align-items:center;font-size:13px;color:var(--muted)}.pulse{width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px var(--cyan)}.pulse.red{background:var(--red);box-shadow:0 0 18px var(--red)}.pulse.yellow{background:var(--yellow);box-shadow:0 0 18px var(--yellow)}.panel-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}.timeline{display:grid;gap:12px}.change{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:14px;padding:15px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.035)}.track{height:12px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}.track span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--violet),var(--cyan))}.delta{font-weight:950;text-align:right}.good{color:var(--green)}.bad{color:var(--red)}.actions-list{display:grid;gap:11px}.action{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);background:rgba(77,231,255,.05);padding:15px;border-radius:18px;color:var(--text);cursor:pointer}.action:hover{border-color:rgba(77,231,255,.5);background:rgba(77,231,255,.1)}.btn{border:0;border-radius:999px;padding:12px 16px;font-weight:950;cursor:pointer}.primary{background:linear-gradient(135deg,var(--cyan),var(--blue));color:#04101d}.secondary{background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--text)}.view{display:none}.view.active{display:block}.detail{display:grid;grid-template-columns:.85fr 1.15fr;gap:16px}.big-number{font-size:86px;font-weight:1000;line-height:1;margin:12px 0;background:linear-gradient(135deg,var(--text),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}.tabs{display:flex;gap:8px;margin:16px 0}.tabs button{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);border-radius:999px;padding:9px 12px;font-weight:800}.tabs button.active{background:rgba(77,231,255,.12);color:var(--text)}.table{width:100%;border-collapse:collapse;font-size:14px}.table th,.table td{padding:13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.table th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.12em}.notebook-item{border:1px solid var(--line);border-radius:18px;padding:14px;background:rgba(255,255,255,.04);margin-bottom:10px}.publish-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.publish-card{min-height:180px;display:flex;flex-direction:column;justify-content:space-between}.copilot h3{margin:0 0 4px;font-size:18px}.copilot p{font-size:13px}.copilot-box{border:1px solid var(--line);background:rgba(255,255,255,.045);border-radius:20px;padding:16px;margin-top:16px}.suggestion{width:100%;text-align:left;border:1px solid var(--line);background:rgba(77,231,255,.055);color:var(--text);border-radius:15px;padding:12px;margin-top:9px;cursor:pointer;font-weight:760}.suggestion:hover{background:rgba(77,231,255,.1)}.chat{display:grid;gap:10px;margin-top:12px}.msg{padding:12px 13px;border-radius:15px;line-height:1.42;font-size:13px}.bot{background:rgba(135,92,255,.14);border:1px solid rgba(135,92,255,.28)}.user{background:rgba(77,231,255,.10);border:1px solid rgba(77,231,255,.24)}.input{display:flex;gap:8px;margin-top:12px}.input input{flex:1;border:1px solid var(--line);background:#07101e;color:var(--text);border-radius:999px;padding:12px}.loading{position:fixed;inset:0;background:rgba(4,7,17,.92);display:grid;place-items:center;z-index:50;transition:.4s opacity}.loading.hide{opacity:0;pointer-events:none}.loader-card{width:min(560px,92vw);border:1px solid var(--line);border-radius:28px;padding:32px;background:rgba(10,18,34,.86);box-shadow:var(--shadow)}.progress{height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin:22px 0}.progress span{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--violet),var(--cyan));animation:load 2.2s forwards}@keyframes load{to{width:100%}}.loader-steps{color:var(--muted);line-height:1.8;font-size:14px}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#081426;border:1px solid rgba(77,231,255,.34);border-radius:999px;padding:12px 18px;color:var(--text);display:none;z-index:60;box-shadow:var(--shadow)}.toast.show{display:block}@media(max-width:1100px){.app{grid-template-columns:1fr}.copilot{position:relative;height:auto;border-left:0;border-top:1px solid var(--line)}.grid3,.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:760px){main{padding:18px}.topbar{display:grid;gap:14px}.nav{overflow:auto;justify-content:flex-start}.hero h2{font-size:34px}.metrics,.grid3,.panel-grid,.detail,.publish-grid{grid-template-columns:1fr}.change{grid-template-columns:1fr}.hero{padding:24px}}
+:root{--bg:#070b16;--panel:#0b1222;--card:#0d172b;--line:rgba(133,214,255,.18);--text:#eef7ff;--muted:#93a8c3;--cyan:#4de7ff;--blue:#4f8cff;--violet:#875cff;--pink:#d66cff;--green:#61e7a2;--yellow:#f7c76b;--red:#ff6680;--shadow:0 24px 80px rgba(0,0,0,.38)}*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text);background:radial-gradient(circle at 12% 8%,rgba(77,231,255,.16),transparent 27%),radial-gradient(circle at 82% 10%,rgba(135,92,255,.26),transparent 30%),linear-gradient(135deg,var(--bg),#040711 62%,#08101f)}body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:42px 42px}.app{display:grid;grid-template-columns:1fr 330px;min-height:100vh}main{padding:28px 32px 42px;position:relative;z-index:1}.copilot{position:sticky;top:0;height:100vh;padding:24px 20px;border-left:1px solid var(--line);background:rgba(5,10,22,.68);backdrop-filter:blur(16px);overflow:auto}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.brand{display:flex;align-items:center;gap:14px}.logo{width:46px;height:46px;border-radius:16px;background:linear-gradient(135deg,var(--cyan),var(--violet) 55%,var(--pink));display:grid;place-items:center;color:#06101d;font-weight:1000;box-shadow:0 0 38px rgba(77,231,255,.28)}.brand h1{font-size:20px;margin:0}.brand span{display:block;color:var(--muted);font-size:12px;margin-top:2px}.nav{display:flex;gap:8px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:6px}.nav button{border:0;background:transparent;color:var(--muted);padding:10px 14px;border-radius:999px;font-weight:750;cursor:pointer}.nav button.active,.nav button:hover{background:rgba(77,231,255,.12);color:var(--text)}.context{display:flex;gap:10px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:rgba(77,231,255,.08);color:#dffaff;border-radius:999px;padding:9px 12px;font-size:12px;font-weight:800}.hero{border:1px solid var(--line);border-radius:30px;padding:34px;background:radial-gradient(circle at top right,rgba(135,92,255,.28),transparent 38%),linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));box-shadow:var(--shadow);overflow:hidden;position:relative}.eyebrow{color:var(--cyan);font-size:13px;text-transform:uppercase;letter-spacing:.16em;font-weight:900}.hero h2{font-size:48px;line-height:1.02;margin:14px 0;max-width:760px}.hero p,p{color:var(--muted);line-height:1.55}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px;max-width:880px}.metric{background:rgba(4,9,20,.58);border:1px solid var(--line);border-radius:20px;padding:18px}.metric b{font-size:30px;display:block}.metric span{font-size:12px;color:var(--muted);font-weight:750}.section{margin-top:22px}.section-title{display:flex;justify-content:space-between;align-items:end;margin:0 0 14px;flex-wrap:wrap;gap:10px}.section-title h2,h2{font-size:24px;margin:0}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border-radius:24px;padding:22px;box-shadow:0 18px 58px rgba(0,0,0,.26)}.insight{min-height:250px;cursor:pointer;transition:.2s;position:relative;overflow:hidden}.insight:hover{transform:translateY(-4px);border-color:rgba(77,231,255,.48);box-shadow:0 22px 70px rgba(77,231,255,.1)}.insight:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 0%,rgba(77,231,255,.14),transparent 35%);pointer-events:none}.label{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:850;text-transform:uppercase;letter-spacing:.12em}.badge{border-radius:999px;padding:6px 9px;font-size:11px;border:1px solid rgba(153,105,255,.26);color:#eadfff;background:rgba(135,92,255,.13);letter-spacing:0;text-transform:none}.insight h3{font-size:32px;margin:18px 0 8px}.insight h3 small{font-size:16px;color:var(--muted)}.impact{display:flex;gap:8px;margin-top:18px;align-items:center;font-size:13px;color:var(--muted)}.pulse{width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px var(--cyan)}.pulse.red{background:var(--red);box-shadow:0 0 18px var(--red)}.pulse.yellow{background:var(--yellow);box-shadow:0 0 18px var(--yellow)}.panel-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}.timeline{display:grid;gap:12px}.change{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:14px;padding:15px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.035)}.track{height:12px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}.track span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--violet),var(--cyan))}.delta{font-weight:950;text-align:right}.good{color:var(--green)}.bad{color:var(--red)}.actions-list{display:grid;gap:11px}.action{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);background:rgba(77,231,255,.05);padding:15px;border-radius:18px;color:var(--text);cursor:pointer}.action:hover{border-color:rgba(77,231,255,.5);background:rgba(77,231,255,.1)}.btn{border:0;border-radius:999px;padding:12px 16px;font-weight:950;cursor:pointer}.primary{background:linear-gradient(135deg,var(--cyan),var(--blue));color:#04101d}.secondary{background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--text)}.view{display:none}.view.active{display:block}.detail{display:grid;grid-template-columns:.85fr 1.15fr;gap:16px}.big-number{font-size:86px;font-weight:1000;line-height:1;margin:12px 0;background:linear-gradient(135deg,var(--text),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}.tabs{display:flex;gap:8px;margin:16px 0}.tabs button{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);border-radius:999px;padding:9px 12px;font-weight:800}.tabs button.active{background:rgba(77,231,255,.12);color:var(--text)}.table{width:100%;border-collapse:collapse;font-size:14px}.table th,.table td{padding:13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.table th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.12em}.notebook-item{border:1px solid var(--line);border-radius:18px;padding:14px;background:rgba(255,255,255,.04);margin-bottom:10px}.publish-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.publish-card{min-height:180px;display:flex;flex-direction:column;justify-content:space-between}.copilot h3{margin:0 0 4px;font-size:18px}.copilot p{font-size:13px}.copilot-box{border:1px solid var(--line);background:rgba(255,255,255,.045);border-radius:20px;padding:16px;margin-top:16px}.suggestion{width:100%;text-align:left;border:1px solid var(--line);background:rgba(77,231,255,.055);color:var(--text);border-radius:15px;padding:12px;margin-top:9px;cursor:pointer;font-weight:760}.suggestion:hover{background:rgba(77,231,255,.1)}.chat{display:grid;gap:10px;margin-top:12px}.msg{padding:12px 13px;border-radius:15px;line-height:1.42;font-size:13px}.bot{background:rgba(135,92,255,.14);border:1px solid rgba(135,92,255,.28)}.user{background:rgba(77,231,255,.10);border:1px solid rgba(77,231,255,.24)}.input{display:flex;gap:8px;margin-top:12px}.input input{flex:1;border:1px solid var(--line);background:#07101e;color:var(--text);border-radius:999px;padding:12px}.loading{position:fixed;inset:0;background:rgba(4,7,17,.92);display:grid;place-items:center;z-index:50;transition:.4s opacity}.loading.hide{opacity:0;pointer-events:none}.loader-card{width:min(560px,92vw);border:1px solid var(--line);border-radius:28px;padding:32px;background:rgba(10,18,34,.86);box-shadow:var(--shadow)}.progress{height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin:22px 0}.progress span{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--violet),var(--cyan));animation:load 2.2s forwards}@keyframes load{to{width:100%}}.loader-steps{color:var(--muted);line-height:1.8;font-size:14px}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#081426;border:1px solid rgba(77,231,255,.34);border-radius:999px;padding:12px 18px;color:var(--text);display:none;z-index:60;box-shadow:var(--shadow)}.toast.show{display:block}@media(max-width:1100px){.app{grid-template-columns:1fr}.copilot{position:relative;height:auto;border-left:0;border-top:1px solid var(--line)}.grid3,.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:760px){main{padding:18px}.topbar{display:grid;gap:14px}.nav{overflow:auto;justify-content:flex-start}.hero h2{font-size:34px}.metrics,.grid3,.panel-grid,.detail,.publish-grid{grid-template-columns:1fr}.change{grid-template-columns:1fr}.hero{padding:24px}}
+
+/* ===== Ampliación multi-rol ===== */
+.topbar{flex-direction:column;align-items:stretch;gap:14px}
+.topbar-row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;width:100%}
+.role-switch{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:6px;flex-wrap:wrap}
+.role-switch-label{color:var(--muted);font-size:12px;font-weight:800;padding-left:8px}
+.role-switch button{border:0;background:transparent;color:var(--muted);padding:9px 13px;border-radius:999px;font-weight:800;cursor:pointer;font-size:13px}
+.role-switch button.active{background:linear-gradient(135deg,var(--violet),var(--blue));color:#fff}
+.topbar-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.help-btn{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);border-radius:999px;padding:9px 13px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.help-btn:hover{color:var(--text);border-color:rgba(77,231,255,.4)}
+.role-root{display:none}
+.role-root.active{display:block}
+
+.status{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;font-size:11px;font-weight:850;border:1px solid var(--line);white-space:nowrap}
+.status:before{content:"";width:7px;height:7px;border-radius:50%;flex:none}
+.status-pendiente{background:rgba(255,102,128,.12);color:#ffc2cf;border-color:rgba(255,102,128,.3)}
+.status-pendiente:before{background:var(--red)}
+.status-visualizado{background:rgba(247,199,107,.12);color:#ffe3ad;border-color:rgba(247,199,107,.3)}
+.status-visualizado:before{background:var(--yellow)}
+.status-feedback_pendiente{background:rgba(135,92,255,.14);color:#e3d8ff;border-color:rgba(135,92,255,.3)}
+.status-feedback_pendiente:before{background:var(--violet)}
+.status-feedback_realizado{background:rgba(97,231,162,.12);color:#c8ffe2;border-color:rgba(97,231,162,.3)}
+.status-feedback_realizado:before{background:var(--green)}
+.status-cerrado{background:rgba(255,255,255,.06);color:var(--muted);border-color:var(--line)}
+.status-cerrado:before{background:var(--muted)}
+
+.pending-hero{border:1px solid rgba(255,102,128,.35);background:radial-gradient(circle at top right,rgba(255,102,128,.18),transparent 40%),linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border-radius:30px;padding:34px;box-shadow:var(--shadow)}
+.pending-breakdown{display:grid;gap:10px;margin-top:18px;max-width:560px}
+.pending-row{display:flex;justify-content:space-between;align-items:center;padding:13px 18px;border:1px solid var(--line);border-radius:16px;background:rgba(4,9,20,.4)}
+.pending-row b{font-size:22px}
+
+.list-row{display:grid;grid-template-columns:1.5fr .8fr 1fr auto;gap:14px;align-items:center;padding:15px 17px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.03);margin-bottom:10px}
+.list-row .name{font-weight:850}
+.list-row .muted{color:var(--muted);font-size:12px}
+.list-row b{font-size:18px}
+@media(max-width:900px){.list-row{grid-template-columns:1fr;gap:8px}}
+
+.conceptual-tag{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:#ffd7e0;background:rgba(255,102,128,.14);border:1px solid rgba(255,102,128,.32);padding:5px 9px;border-radius:999px;margin-left:8px;vertical-align:middle;cursor:default}
+button .conceptual-tag,a .conceptual-tag{cursor:pointer}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(3,6,14,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:80;padding:20px}
+.modal-overlay.show{display:flex}
+.modal-box{width:min(560px,94vw);border:1px solid var(--line);border-radius:26px;padding:30px;background:rgba(10,16,30,.97);box-shadow:var(--shadow);max-height:88vh;overflow:auto}
+.modal-box h2{margin-top:0}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:22px;flex-wrap:wrap}
+.detail-modal .modal-box{width:min(780px,94vw)}
+.criteria-list{display:grid;gap:8px;margin:14px 0}
+.criteria-row{display:flex;justify-content:space-between;gap:10px;padding:11px 15px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);font-size:14px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+@media(max-width:640px){.two-col{grid-template-columns:1fr}}
+.tag-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tag-list span{background:rgba(77,231,255,.08);border:1px solid var(--line);padding:6px 11px;border-radius:999px;font-size:12px}
+
+.confirm-box{border:1px dashed var(--line);border-radius:18px;padding:18px;margin-top:20px;background:rgba(77,231,255,.04)}
+.confirm-box label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-weight:750;line-height:1.4}
+.confirm-box input[type=checkbox]{margin-top:3px;width:16px;height:16px;flex:none}
+.confirm-note{color:var(--muted);font-size:12px;margin-top:10px;line-height:1.5}
+.devol-textarea{width:100%;margin-top:10px;min-height:84px;border-radius:14px;border:1px solid var(--line);background:#07101e;color:var(--text);padding:12px;font-family:inherit;font-size:13px;resize:vertical}
+
+.onb-overlay{position:fixed;inset:0;background:rgba(3,6,14,.6);z-index:90;display:none}
+.onb-overlay.show{display:block}
+.onb-tooltip{position:fixed;z-index:92;width:min(340px,88vw);border:1px solid rgba(77,231,255,.4);border-radius:20px;padding:20px;background:rgba(9,15,28,.98);box-shadow:0 20px 60px rgba(0,0,0,.5);display:none}
+.onb-tooltip.show{display:block}
+.onb-progress{color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.onb-actions{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:8px}
+.onb-dots{display:flex;gap:5px}
+.onb-dots span{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.18);display:block}
+.onb-dots span.on{background:var(--cyan)}
+.onb-skip{width:100%;margin-top:10px;background:transparent;border:0;color:var(--muted);padding:8px;font-weight:700;cursor:pointer;font-size:12px}
+.onb-skip:hover{color:var(--text)}
+.tour-highlight{position:relative;z-index:91;box-shadow:0 0 0 4px rgba(77,231,255,.55),0 0 46px rgba(77,231,255,.4)!important;border-radius:18px;transition:.2s}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filters button{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);border-radius:999px;padding:8px 13px;font-weight:800;font-size:12px;cursor:pointer}
+.filters button.active{background:rgba(77,231,255,.12);color:var(--text);border-color:rgba(77,231,255,.4)}
+.disclaimer{border:1px dashed rgba(255,102,128,.35);border-radius:18px;padding:16px 18px;background:rgba(255,102,128,.05);font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
 <div class="loading" id="loading"><div class="loader-card"><div class="eyebrow">Quality Studio</div><h2 style="margin:10px 0 0;font-size:34px">Inicializando workspace</h2><p>Cargando auditorías, glosarios y patrones detectados.</p><div class="progress"><span></span></div><div class="loader-steps">✓ Conectando con EQA<br>✓ Leyendo observaciones de analistas<br>✓ Aplicando criterios de Telecom SMB<br>✓ Construyendo hallazgos prioritarios</div></div></div>
-<div class="app"><main><div class="topbar"><div class="brand"><div class="logo">QS</div><div><h1>Quality Studio</h1><span>Transformando auditorías en decisiones</span></div></div><div class="nav"><button class="active" onclick="go('workspace',this)">Workspace</button><button onclick="go('detail',this)">Explorar</button><button onclick="go('notebook',this)">Notebook</button><button onclick="go('publish',this)">Publicar</button></div><div class="context"><div class="chip">Telecom SMB</div><div class="chip">Junio 2026</div></div></div>
-<section id="workspace" class="view active"><div class="hero"><div class="eyebrow">Workspace activo</div><h2>3 hallazgos prioritarios detectados en la operación.</h2><p>El análisis se construyó sobre auditorías exportadas desde EQA, observaciones de analistas y criterios específicos de calidad para la cuenta seleccionada.</p><div class="metrics"><div class="metric"><b>421</b><span>Auditorías analizadas</span></div><div class="metric"><b>1.387</b><span>Observaciones procesadas</span></div><div class="metric"><b>12</b><span>Insights generados</span></div><div class="metric"><b>92%</b><span>Confianza del análisis</span></div></div></div><div class="section"><div class="section-title"><div><h2>Hallazgos prioritarios</h2><p>Primero la interpretación. Después los gráficos.</p></div><button class="btn secondary" onclick="toast('Contexto actualizado')">Cambiar contexto</button></div><div class="grid3"><div class="card insight" onclick="openResolution()"><div class="label">Resolución <span class="badge">Impacto alto</span></div><h3>82% <small>↓ 4%</small></h3><p>La disminución está asociada principalmente a causas operativas y dependencias de otras áreas.</p><div class="impact"><span class="pulse red"></span>68% de no resueltos no dependen del representante</div></div><div class="card insight" onclick="openRegister()"><div class="label">Registro <span class="badge">Patrón detectado</span></div><h3>147 <small>casos</small></h3><p>Se detecta documentación incompleta o cierre poco claro en observaciones reiteradas.</p><div class="impact"><span class="pulse yellow"></span>Impacta trazabilidad y retrabajo</div></div><div class="card insight" onclick="openDigital()"><div class="label">Canal digital <span class="badge">Fortaleza</span></div><h3>88% <small>↑ estable</small></h3><p>El canal digital mantiene mejor desempeño por mayor trazabilidad y guía escrita.</p><div class="impact"><span class="pulse"></span>Mejor resultado durante 3 períodos</div></div></div></div><div class="section panel-grid"><div class="card"><h2>Qué cambió</h2><div class="timeline"><div class="change"><b>Resolución</b><div class="track"><span style="width:82%"></span></div><div class="delta bad">↓ 4%</div></div><div class="change"><b>Calidad</b><div class="track"><span style="width:91%"></span></div><div class="delta good">↑ 3%</div></div><div class="change"><b>Error crítico</b><div class="track"><span style="width:22%"></span></div><div class="delta good">↓ 1%</div></div><div class="change"><b>FCR</b><div class="track"><span style="width:74%"></span></div><div class="delta bad">↓ 2%</div></div></div></div><div class="card"><h2>Próximas acciones sugeridas</h2><div class="actions-list"><div class="action" onclick="openResolution()"><span>Explorar resolución</span><b>→</b></div><div class="action" onclick="saveNotebook('Plan de coaching sobre resolución')"><span>Generar coaching</span><b>→</b></div><div class="action" onclick="goId('publish')"><span>Preparar comité</span><b>→</b></div><div class="action" onclick="saveNotebook('Informe ejecutivo Telecom SMB')"><span>Guardar para publicar</span><b>→</b></div></div></div></div></section>
+
+<!-- Onboarding: bienvenida -->
+<div class="modal-overlay" id="onbWelcome">
+  <div class="modal-box">
+    <div class="eyebrow">Primer ingreso</div>
+    <h2>Bienvenido a Quality Studio</h2>
+    <p>Este recorrido te mostrará cómo analizar monitoreos, gestionar devoluciones y convertir resultados de Calidad en acciones de mejora.</p>
+    <div class="modal-actions">
+      <button class="btn secondary" onclick="skipOnboarding()">Omitir</button>
+      <button class="btn primary" onclick="beginTourFromWelcome()">Iniciar recorrido</button>
+    </div>
+  </div>
+</div>
+
+<!-- Onboarding: tour -->
+<div class="onb-overlay" id="onbOverlay"></div>
+<div class="onb-tooltip" id="onbTooltip">
+  <div class="onb-progress" id="onbProgress">Paso 1 de 7</div>
+  <h3 id="onbTitle" style="margin:0 0 8px"></h3>
+  <p id="onbText" style="margin:0;color:var(--muted);font-size:14px;line-height:1.5"></p>
+  <div class="onb-actions">
+    <div class="onb-dots" id="onbDots"></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn secondary" id="onbPrevBtn" onclick="prevTourStep()">Anterior</button>
+      <button class="btn primary" id="onbNextBtn" onclick="nextTourStep()">Siguiente</button>
+    </div>
+  </div>
+  <button class="onb-skip" onclick="skipTour()">Omitir recorrido</button>
+</div>
+
+<!-- Modal genérico: función conceptual -->
+<div class="modal-overlay" id="conceptModal">
+  <div class="modal-box">
+    <span class="conceptual-tag">Función conceptual</span>
+    <h2 id="conceptTitle" style="margin-top:14px">Funcionalidad representada en el prototipo</h2>
+    <p id="conceptText"></p>
+    <div class="modal-actions">
+      <button class="btn primary" onclick="closeModal('conceptModal')">Entendido</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de bloqueo (Líder) -->
+<div class="modal-overlay" id="blockModal">
+  <div class="modal-box">
+    <div class="eyebrow" style="color:var(--red)">Acción condicionada</div>
+    <h2>Tenés monitoreos pendientes de revisión</h2>
+    <p>Para continuar con esta acción, primero debés visualizar el detalle de los monitoreos recibidos desde Calidad.</p>
+    <div class="modal-actions">
+      <button class="btn secondary" onclick="closeModal('blockModal')">Volver</button>
+      <button class="btn primary" onclick="closeModal('blockModal');goRevisarPendientes()">Revisar monitoreos</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal detalle de monitoreo: Líder -->
+<div class="modal-overlay detail-modal" id="leaderDetailModal">
+  <div class="modal-box" id="leaderDetailBody"></div>
+</div>
+
+<!-- Modal detalle de monitoreo: Representante -->
+<div class="modal-overlay detail-modal" id="repDetailModal">
+  <div class="modal-box" id="repDetailBody"></div>
+</div>
+
+<div class="app"><main>
+
+<div class="topbar">
+  <div class="topbar-row">
+    <div class="brand"><div class="logo">QS</div><div><h1>Quality Studio</h1><span id="brandTag">Transformando auditorías en decisiones</span></div></div>
+    <div class="topbar-actions">
+      <div class="role-switch" id="roleSwitch">
+        <span class="role-switch-label">Vista actual:</span>
+        <button data-role="analyst" class="active" onclick="setRole('analyst',this)">Analista</button>
+        <button data-role="leader" onclick="setRole('leader',this)">Líder</button>
+        <button data-role="rep" onclick="setRole('rep',this)">Representante</button>
+      </div>
+      <button class="help-btn" onclick="startTour(true)">Ver recorrido nuevamente</button>
+    </div>
+  </div>
+  <div class="topbar-row">
+    <div class="nav" id="mainNav"></div>
+    <div class="context" id="contextChips"></div>
+  </div>
+</div>
+
+<!-- ============ ANALISTA (vista original conservada) ============ -->
+<div id="analystRoot" class="role-root active">
+
+<section id="workspace" class="view active"><div class="hero" id="workspaceHero"><div class="eyebrow">Workspace activo</div><h2>3 hallazgos prioritarios detectados en la operación.</h2><p>El análisis se construyó sobre auditorías exportadas desde EQA, observaciones de analistas y criterios específicos de calidad para la cuenta seleccionada.</p><div class="metrics"><div class="metric"><b>421</b><span>Auditorías analizadas</span></div><div class="metric"><b>1.387</b><span>Observaciones procesadas</span></div><div class="metric"><b>12</b><span>Insights generados</span></div><div class="metric"><b>92%</b><span>Confianza del análisis</span></div></div></div><div class="section"><div class="section-title"><div><h2>Hallazgos prioritarios</h2><p>Primero la interpretación. Después los gráficos.</p></div><button class="btn secondary" onclick="toast('Contexto actualizado')">Cambiar contexto</button></div><div class="grid3" id="findingsGrid"><div class="card insight" id="insightCard1" onclick="openResolution()"><div class="label">Resolución <span class="badge">Impacto alto</span></div><h3>82% <small>↓ 4%</small></h3><p>La disminución está asociada principalmente a causas operativas y dependencias de otras áreas.</p><div class="impact"><span class="pulse red"></span>68% de no resueltos no dependen del representante</div></div><div class="card insight" onclick="openRegister()"><div class="label">Registro <span class="badge">Patrón detectado</span></div><h3>147 <small>casos</small></h3><p>Se detecta documentación incompleta o cierre poco claro en observaciones reiteradas.</p><div class="impact"><span class="pulse yellow"></span>Impacta trazabilidad y retrabajo</div></div><div class="card insight" onclick="openDigital()"><div class="label">Canal digital <span class="badge">Fortaleza</span></div><h3>88% <small>↑ estable</small></h3><p>El canal digital mantiene mejor desempeño por mayor trazabilidad y guía escrita.</p><div class="impact"><span class="pulse"></span>Mejor resultado durante 3 períodos</div></div></div></div><div class="section panel-grid"><div class="card"><h2>Qué cambió</h2><div class="timeline"><div class="change"><b>Resolución</b><div class="track"><span style="width:82%"></span></div><div class="delta bad">↓ 4%</div></div><div class="change"><b>Calidad</b><div class="track"><span style="width:91%"></span></div><div class="delta good">↑ 3%</div></div><div class="change"><b>Error crítico</b><div class="track"><span style="width:22%"></span></div><div class="delta good">↓ 1%</div></div><div class="change"><b>FCR</b><div class="track"><span style="width:74%"></span></div><div class="delta bad">↓ 2%</div></div></div></div><div class="card"><h2>Próximas acciones sugeridas</h2><div class="actions-list"><div class="action" onclick="openResolution()"><span>Explorar resolución</span><b>→</b></div><div class="action" onclick="saveNotebook('Plan de coaching sobre resolución')"><span>Generar coaching</span><b>→</b></div><div class="action" onclick="goId('publish')"><span>Preparar comité</span><b>→</b></div><div class="action" onclick="saveNotebook('Informe ejecutivo Telecom SMB')"><span>Guardar para publicar</span><b>→</b></div></div></div></div></section>
 <section id="detail" class="view"><div class="detail"><div class="card"><div class="eyebrow">Insight seleccionado</div><h2>Resolución</h2><div class="big-number">82%</div><p>La caída respecto a mayo requiere separar causas asociadas al representante de causas operativas externas.</p><div class="actions"><button class="btn primary" onclick="saveNotebook('Insight de resolución 82%')">Agregar a Notebook</button><button class="btn secondary" onclick="toast('Evidencia abierta')">Ver evidencia</button></div></div><div class="card"><h2>Análisis guiado</h2><div class="tabs"><button class="active">Resumen</button><button>Evidencia</button><button>Impacto</button><button>Recomendación</button></div><table class="table"><tr><th>Dimensión</th><th>Resultado</th><th>Lectura</th></tr><tr><td>Resuelto por asesor</td><td>61%</td><td>Gestión completa en primera interacción.</td></tr><tr><td>Causa operativa</td><td>15%</td><td>Depende de backoffice, sistemas o circuito externo.</td></tr><tr><td>Pendiente cliente</td><td>6%</td><td>Falta documentación o definición del usuario.</td></tr><tr><td>No resuelto atribuible al asesor</td><td>18%</td><td>Oportunidad de coaching sobre cierre y validación.</td></tr></table></div></div><div class="section panel-grid"><div class="card"><h2>Evolución últimos 3 meses</h2><div class="timeline"><div class="change"><b>Abril</b><div class="track"><span style="width:79%"></span></div><div class="delta">79%</div></div><div class="change"><b>Mayo</b><div class="track"><span style="width:86%"></span></div><div class="delta good">86%</div></div><div class="change"><b>Junio</b><div class="track"><span style="width:82%"></span></div><div class="delta bad">82%</div></div></div></div><div class="card"><h2>Recomendación</h2><p>Priorizar el seguimiento de casos no resueltos por causa operativa y generar coaching sólo sobre conductas observables: registro, validación y cierre de próximos pasos.</p><div class="actions"><button class="btn primary" onclick="saveNotebook('Recomendación resolución: separar causas operativas')">Guardar recomendación</button></div></div></div></section>
 <section id="notebook" class="view"><div class="hero"><div class="eyebrow">Notebook del análisis</div><h2>El informe nace desde los hallazgos guardados.</h2><p>El analista conserva control sobre qué se publica. El Copilot organiza, redacta y adapta el formato final.</p></div><div class="section card"><h2>Hallazgos guardados</h2><div id="notebookList"><div class="notebook-item"><b>Resolución 82%</b><p>Separar causas operativas de oportunidades atribuibles al representante.</p></div><div class="notebook-item"><b>Registro incompleto</b><p>147 observaciones agrupadas con impacto en trazabilidad.</p></div><div class="notebook-item"><b>Canal digital</b><p>Fortaleza sostenida durante tres períodos.</p></div></div><div class="actions"><button class="btn primary" onclick="goId('publish')">Publicar entregable</button><button class="btn secondary" onclick="saveNotebook('Nota manual agregada')">Agregar nota</button></div></div></section>
-<section id="publish" class="view"><div class="hero"><div class="eyebrow">Publicar</div><h2>Un análisis, múltiples entregables.</h2><p>El mismo conocimiento puede convertirse en informe ejecutivo, presentación, coaching o resumen para comité.</p></div><div class="section publish-grid"><div class="card publish-card"><div><h2>Informe ejecutivo</h2><p>Resumen con KPIs, hallazgos, evidencia y plan de acción.</p></div><button class="btn primary" onclick="toast('Informe ejecutivo generado')">Generar</button></div><div class="card publish-card"><div><h2>Presentación</h2><p>Formato visual para líderes o clientes, con narrativa ejecutiva.</p></div><button class="btn primary" onclick="toast('Presentación generada')">Generar</button></div><div class="card publish-card"><div><h2>Plan de coaching</h2><p>Objetivo, conductas, ejemplos reales, actividad y seguimiento.</p></div><button class="btn primary" onclick="toast('Plan de coaching generado')">Generar</button></div><div class="card publish-card"><div><h2>Resumen para comité</h2><p>Versión breve con foco en impacto, riesgos y decisiones requeridas.</p></div><button class="btn primary" onclick="toast('Resumen generado')">Generar</button></div></div></section></main>
-<aside class="copilot"><div class="brand" style="margin-bottom:8px"><div class="logo" style="width:38px;height:38px;border-radius:14px">AI</div><div><h3>QA Copilot</h3><span style="color:var(--muted);font-size:12px">Contextual al workspace</span></div></div><p>Estoy analizando Telecom SMB · Junio 2026 · foco Resolución.</p><div class="copilot-box"><b>Puede ayudarte a:</b><button class="suggestion" onclick="copilot('¿Por qué cayó la resolución?')">¿Por qué cayó la resolución?</button><button class="suggestion" onclick="copilot('Mostrame evidencia')">Ver evidencia agrupada</button><button class="suggestion" onclick="copilot('Preparar coaching')">Preparar coaching</button><button class="suggestion" onclick="copilot('Armar resumen ejecutivo')">Armar resumen ejecutivo</button></div><div class="copilot-box"><b>Conversación</b><div class="chat" id="chat"><div class="msg bot">Detecté que la resolución bajó, pero la mayor parte de la caída está asociada a causas operativas.</div></div><div class="input"><input id="ask" placeholder="Preguntar..." onkeydown="if(event.key==='Enter')copilot(this.value)"><button class="btn primary" onclick="copilot(document.getElementById('ask').value)">Enviar</button></div></div></aside></div><div class="toast" id="toast"></div>
+<section id="publish" class="view"><div class="hero"><div class="eyebrow">Publicar</div><h2>Un análisis, múltiples entregables.</h2><p>El mismo conocimiento puede convertirse en informe ejecutivo, presentación, coaching o resumen para comité.</p></div><div class="section publish-grid"><div class="card publish-card"><div><div class="label"><span>Documento</span><span class="conceptual-tag" onclick="openConceptual('Generación de archivos','En la versión productiva, este botón generará y descargará el archivo correspondiente en el formato solicitado, listo para compartir con el equipo o el cliente.')">Función conceptual</span></div><h2>Informe ejecutivo</h2><p>Resumen con KPIs, hallazgos, evidencia y plan de acción.</p></div><button class="btn primary" onclick="toast('Informe ejecutivo generado')">Generar</button></div><div class="card publish-card"><div><div class="label"><span>Documento</span><span class="conceptual-tag" onclick="openConceptual('Generación de archivos','En la versión productiva, este botón generará y descargará el archivo correspondiente en el formato solicitado, listo para compartir con el equipo o el cliente.')">Función conceptual</span></div><h2>Presentación</h2><p>Formato visual para líderes o clientes, con narrativa ejecutiva.</p></div><button class="btn primary" onclick="toast('Presentación generada')">Generar</button></div><div class="card publish-card"><div><div class="label"><span>Documento</span><span class="conceptual-tag" onclick="openConceptual('Generación de archivos','En la versión productiva, este botón generará y descargará el archivo correspondiente en el formato solicitado, listo para compartir con el equipo o el cliente.')">Función conceptual</span></div><h2>Plan de coaching</h2><p>Objetivo, conductas, ejemplos reales, actividad y seguimiento.</p></div><button class="btn primary" onclick="toast('Plan de coaching generado')">Generar</button></div><div class="card publish-card"><div><div class="label"><span>Documento</span><span class="conceptual-tag" onclick="openConceptual('Generación de archivos','En la versión productiva, este botón generará y descargará el archivo correspondiente en el formato solicitado, listo para compartir con el equipo o el cliente.')">Función conceptual</span></div><h2>Resumen para comité</h2><p>Versión breve con foco en impacto, riesgos y decisiones requeridas.</p></div><button class="btn primary" onclick="toast('Resumen generado')">Generar</button></div></div></section>
+
+</div>
+<!-- ============ FIN ANALISTA ============ -->
+
+<!-- ============ LÍDER ============ -->
+<div id="leaderRoot" class="role-root">
+
+<section id="leaderPend" class="view active">
+  <div class="pending-hero" id="leaderHero">
+    <div class="eyebrow">Gestión del equipo</div>
+    <h2>Tenés <span id="pendingTotalNum">6</span> gestiones pendientes</h2>
+    <p>Antes de cerrar el período o registrar seguimiento, revisá los monitoreos recibidos desde Calidad. <span class="conceptual-tag" onclick="openConceptual('Comportamiento esperado','La solución notificará al Líder cuando existan devoluciones pendientes y limitará determinadas acciones hasta que los monitoreos hayan sido revisados.')">Notificaciones automáticas</span></p>
+    <div class="pending-breakdown" id="pendingBreakdown">
+      <div class="pending-row"><span>Monitoreos pendientes de revisión</span><b id="cntRevision">3</b></div>
+      <div class="pending-row"><span>Devoluciones pendientes</span><b id="cntDevol">2</b></div>
+      <div class="pending-row"><span>Feedback sin registrar</span><b id="cntFeedback">1</b></div>
+    </div>
+    <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap">
+      <button class="btn primary" onclick="goRevisarPendientes()">Revisar pendientes</button>
+      <button class="btn secondary" onclick="goLeader('leaderMon')">Ver todos los monitoreos</button>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title"><div><h2>Monitoreos que requieren tu atención</h2><p>Recibidos desde Calidad, ordenados por antigüedad.</p></div></div>
+    <div id="leaderPendingList"></div>
+  </div>
+  <div class="section card">
+    <div class="label"><span>Acciones de gestión</span><span class="conceptual-tag">Condicionadas</span></div>
+    <p>Estas acciones quedan condicionadas hasta que revises los monitoreos pendientes recibidos desde Calidad.</p>
+    <div class="actions-list">
+      <div class="action" onclick="gatedAction('cerrar-periodo')"><span>Cerrar el período</span><b>→</b></div>
+      <div class="action" onclick="gatedAction('registrar-seguimiento')"><span>Registrar seguimiento del equipo</span><b>→</b></div>
+      <div class="action" onclick="gatedAction('asignar-coaching')"><span>Asignar coaching</span><b>→</b></div>
+      <div class="action" onclick="gatedAction('marcar-devolucion')"><span>Marcar devolución como realizada</span><b>→</b></div>
+      <div class="action" onclick="gatedAction('reporte-seguimiento')"><span>Generar reporte de seguimiento</span><b>→</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="leaderMon" class="view">
+  <div class="hero"><div class="eyebrow">Monitoreos</div><h2>Todos los monitoreos recibidos desde Calidad.</h2><p>Filtrá por estado y accedé al detalle completo de cada monitoreo.</p></div>
+  <div class="section">
+    <div class="filters" id="leaderMonFilters">
+      <button class="active" onclick="filterLeaderMon('todos',this)">Todos</button>
+      <button onclick="filterLeaderMon('pendiente',this)">Pendiente de revisión</button>
+      <button onclick="filterLeaderMon('visualizado',this)">Visualizado</button>
+      <button onclick="filterLeaderMon('feedback_pendiente',this)">Feedback pendiente</button>
+      <button onclick="filterLeaderMon('feedback_realizado',this)">Feedback realizado</button>
+      <button onclick="filterLeaderMon('cerrado',this)">Cerrado</button>
+    </div>
+    <div class="card">
+      <table class="table">
+        <tr><th>Representante</th><th>Canal</th><th>Fecha</th><th>Resultado</th><th>Estado</th><th></th></tr>
+        <tbody id="leaderMonTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="leaderTeam" class="view">
+  <div class="hero"><div class="eyebrow">Equipo</div><h2>Seguimiento del equipo.</h2><p>Resultado por representante y bitácora de seguimiento realizado.</p></div>
+  <div class="section">
+    <div class="section-title"><div><h2>Representantes</h2><p>Resultado promedio y último monitoreo.</p></div></div>
+    <div id="teamRoster"></div>
+  </div>
+  <div class="section card">
+    <h2>Bitácora de seguimiento</h2>
+    <div id="teamLog"></div>
+  </div>
+</section>
+
+<section id="leaderKpi" class="view">
+  <div class="hero"><div class="eyebrow">Indicadores</div><h2>Indicadores generales del equipo.</h2><p>Vista consolidada de calidad para la cuenta y el período seleccionados.</p></div>
+  <div class="metrics" style="max-width:100%">
+    <div class="metric"><b id="kpiAvg">80%</b><span>Resultado promedio del equipo</span></div>
+    <div class="metric"><b>88%</b><span>Adherencia a guiones</span></div>
+    <div class="metric"><b>74%</b><span>FCR del equipo</span></div>
+    <div class="metric"><b id="kpiCerrados">1</b><span>Seguimientos cerrados</span></div>
+  </div>
+  <div class="section panel-grid">
+    <div class="card"><h2>Qué cambió</h2><div class="timeline"><div class="change"><b>Resolución</b><div class="track"><span style="width:82%"></span></div><div class="delta bad">↓ 4%</div></div><div class="change"><b>Calidad</b><div class="track"><span style="width:91%"></span></div><div class="delta good">↑ 3%</div></div><div class="change"><b>Feedback realizado</b><div class="track"><span style="width:60%"></span></div><div class="delta good" id="kpiFeedbackRealizado">2</div></div></div></div>
+    <div class="disclaimer">Los estados de este prototipo se actualizan únicamente en esta sesión. En la versión productiva sincronizarían de forma automática con EQA y con el sistema de gestión de personas. <span class="conceptual-tag" onclick="openConceptual('Actualización de estados externos','En la versión productiva, cada cambio de estado se sincronizará automáticamente con EQA y con los sistemas de gestión de personas del equipo.')">Función conceptual</span></div>
+  </div>
+</section>
+
+</div>
+<!-- ============ FIN LÍDER ============ -->
+
+<!-- ============ REPRESENTANTE ============ -->
+<div id="repRoot" class="role-root">
+
+<section id="repHome" class="view active">
+  <div class="hero" id="repHero">
+    <div class="eyebrow">Mi desempeño</div>
+    <h2>Resultado general: <span id="repScoreBig">78%</span></h2>
+    <p>Seguimiento personal de tus monitoreos de calidad, devoluciones y acciones acordadas con tu líder.</p>
+    <div class="metrics">
+      <div class="metric"><b id="repScoreMetric">78%</b><span>Resultado general</span></div>
+      <div class="metric"><b>↑ 4%</b><span>Evolución vs. período anterior</span></div>
+      <div class="metric"><b id="repMonCount">5</b><span>Monitoreos recibidos</span></div>
+      <div class="metric"><b id="repPendCount">3</b><span>Pendientes de tu revisión</span></div>
+    </div>
+  </div>
+  <div class="section panel-grid">
+    <div class="card"><h2>Fortalezas</h2><div class="tag-list" id="repStrengths"></div></div>
+    <div class="card"><h2>Oportunidades de mejora</h2><div class="tag-list" id="repOpportunities"></div></div>
+  </div>
+  <div class="section panel-grid">
+    <div class="card"><h2>Comentarios de Calidad</h2><p id="repQaComment"></p></div>
+    <div class="card"><h2>Feedback del Líder</h2><p id="repLeaderFeedback"></p></div>
+  </div>
+  <div class="section card">
+    <h2>Acciones acordadas</h2>
+    <div id="repActions" class="actions-list"></div>
+    <p style="margin-top:14px"><b style="color:var(--text)">Próximo seguimiento:</b> <span id="repNextFollowup">22 Jul 2026</span></p>
+  </div>
+  <div class="section">
+    <div class="section-title"><div><h2>Mis monitoreos</h2><p>Historial de auditorías de calidad recibidas.</p></div></div>
+    <div id="repMonList"></div>
+  </div>
+</section>
+
+<section id="repEvol" class="view">
+  <div class="hero"><div class="eyebrow">Evolución</div><h2>Tu evolución personal.</h2><p>Resultado de tus monitoreos a lo largo del tiempo.</p></div>
+  <div class="section card"><h2>Últimos monitoreos</h2><div class="timeline" id="repEvolTimeline"></div></div>
+</section>
+
+<section id="repFeedback" class="view">
+  <div class="hero"><div class="eyebrow">Feedback</div><h2>Comentarios de Calidad y devoluciones de tu Líder.</h2><p>Todo el feedback que recibiste, en un solo lugar.</p></div>
+  <div class="section" id="repFeedbackList"></div>
+</section>
+
+</div>
+<!-- ============ FIN REPRESENTANTE ============ -->
+
+</main>
+<aside class="copilot" id="copilotPanel"><div class="brand" style="margin-bottom:8px"><div class="logo" style="width:38px;height:38px;border-radius:14px">AI</div><div><h3>QA Copilot</h3><span style="color:var(--muted);font-size:12px">Contextual al workspace</span></div></div><p id="copilotGreeting">Estoy analizando Telecom SMB · Junio 2026 · foco Resolución.</p><div class="copilot-box"><b>Puede ayudarte a:</b><div id="copilotSuggestions"></div></div><div class="copilot-box"><b>Conversación</b><div class="chat" id="chat"></div><div class="input"><input id="ask" placeholder="Preguntar..." onkeydown="if(event.key==='Enter')copilot(this.value)"><button class="btn primary" onclick="copilot(document.getElementById('ask').value)">Enviar</button></div></div></aside></div><div class="toast" id="toast"></div>
+
 <script>
-setTimeout(()=>document.getElementById('loading').classList.add('hide'),2300);
-function go(id,btn){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active')}
-function goId(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));const map={workspace:0,detail:1,notebook:2,publish:3};document.querySelectorAll('.nav button')[map[id]].classList.add('active')}
-function openResolution(){goId('detail')}function openRegister(){toast('Insight de registro agregado al foco del análisis')}function openDigital(){toast('Fortaleza de canal digital guardada como referencia')}
-function saveNotebook(text){const list=document.getElementById('notebookList');if(list){const div=document.createElement('div');div.className='notebook-item';div.innerHTML='<b>'+text+'</b><p>Agregado desde el workspace actual.</p>';list.prepend(div)}toast('Agregado al Notebook')}
+/* ===================== Estado y datos ===================== */
+let currentRole='analyst';
+const ONB_KEY='qs_onboarding_seen_v1';
+
+let leaderMonitoreos=[
+ {id:'m1',rep:'Ana Torres',canal:'Llamada',fecha:'10 Jul',resultado:78,estado:'pendiente',
+  criterios:[{n:'Apertura y validación de identidad',v:'Cumple'},{n:'Diagnóstico del reclamo',v:'Cumple'},{n:'Resolución o derivación correcta',v:'Cumple parcial'},{n:'Registro y cierre',v:'No cumple'}],
+  fortalezas:['Buena empatía inicial','Diagnóstico correcto del reclamo'],
+  oportunidades:['Cierre sin próximos pasos claros','Falta registrar motivo de derivación'],
+  comentarioAnalista:'La gestión es sólida hasta el diagnóstico, pero el cierre queda incompleto y puede generar reincidencia.',
+  evidencia:'Grabación #TC-88231',accionSugerida:'Reforzar el hábito de cierre indicando próximos pasos explícitos.'},
+ {id:'m2',rep:'Bruno Ibáñez',canal:'Chat',fecha:'11 Jul',resultado:65,estado:'pendiente',
+  criterios:[{n:'Apertura y validación de identidad',v:'Cumple'},{n:'Diagnóstico del reclamo',v:'Cumple parcial'},{n:'Resolución o derivación correcta',v:'No cumple'},{n:'Registro y cierre',v:'No cumple'}],
+  fortalezas:['Tiempos de respuesta ágiles'],
+  oportunidades:['No valida datos antes de resolver','Registro incompleto del reclamo','Tono poco empático ante el reclamo'],
+  comentarioAnalista:'Se detectan oportunidades relevantes en validación y documentación, con impacto directo en trazabilidad.',
+  evidencia:'Chat #TC-88250',accionSugerida:'Priorizar coaching sobre validación de datos y documentación del caso.'},
+ {id:'m3',rep:'Carla Gómez',canal:'Llamada',fecha:'12 Jul',resultado:91,estado:'pendiente',
+  criterios:[{n:'Apertura y validación de identidad',v:'Cumple'},{n:'Diagnóstico del reclamo',v:'Cumple'},{n:'Resolución o derivación correcta',v:'Cumple'},{n:'Registro y cierre',v:'Cumple'}],
+  fortalezas:['Excelente diagnóstico','Cierre claro con próximos pasos','Tono profesional durante todo el contacto'],
+  oportunidades:['Oportunidad menor en tiempos de espera'],
+  comentarioAnalista:'Gestión ejemplar, puede utilizarse como caso de referencia para el equipo.',
+  evidencia:'Grabación #TC-88267',accionSugerida:'Reconocer el desempeño y considerarlo caso de buenas prácticas.'},
+ {id:'m4',rep:'Diego Farías',canal:'Email',fecha:'09 Jul',resultado:83,estado:'visualizado',
+  criterios:[{n:'Claridad de la respuesta',v:'Cumple'},{n:'Tiempo de primera respuesta',v:'Cumple parcial'},{n:'Registro y cierre',v:'Cumple'}],
+  fortalezas:['Respuesta completa y clara'],
+  oportunidades:['Demora en la primera respuesta'],
+  comentarioAnalista:'Buen nivel general, con oportunidad de mejora en tiempos de respuesta.',
+  evidencia:'Email #TC-88190',accionSugerida:'Conversar sobre priorización de casos según SLA.'},
+ {id:'m5',rep:'Elena Ruiz',canal:'Llamada',fecha:'08 Jul',resultado:70,estado:'feedback_pendiente',
+  criterios:[{n:'Contención del cliente',v:'Cumple'},{n:'Validación de datos',v:'No cumple'},{n:'Cierre y confirmación',v:'No cumple'}],
+  fortalezas:['Buena contención emocional del cliente'],
+  oportunidades:['Validación de datos incompleta','Cierre sin confirmar conformidad del cliente'],
+  comentarioAnalista:'La contención es un punto fuerte, pero el cierre necesita reforzarse.',
+  evidencia:'Grabación #TC-88142',accionSugerida:'Registrar devolución priorizando el cierre de la gestión.'},
+ {id:'m6',rep:'Franco Díaz',canal:'Chat',fecha:'08 Jul',resultado:88,estado:'feedback_pendiente',
+  criterios:[{n:'Documentación',v:'Cumple'},{n:'Resolución en primer contacto',v:'Cumple'},{n:'Personalización del trato',v:'Cumple parcial'}],
+  fortalezas:['Documentación completa','Resolución en primer contacto'],
+  oportunidades:['Podría personalizar más la respuesta'],
+  comentarioAnalista:'Muy buen nivel general, con espacio de mejora en personalización.',
+  evidencia:'Chat #TC-88155',accionSugerida:'Reconocer el desempeño y sugerir mayor personalización del trato.'},
+ {id:'m7',rep:'Gabriela Núñez',canal:'Llamada',fecha:'05 Jul',resultado:95,estado:'feedback_realizado',
+  criterios:[{n:'Diagnóstico',v:'Cumple'},{n:'Resolución',v:'Cumple'},{n:'Cierre',v:'Cumple'}],
+  fortalezas:['Gestión completa y ordenada','Excelente cierre'],oportunidades:[],
+  comentarioAnalista:'Uno de los mejores resultados del período.',
+  evidencia:'Grabación #TC-88090',accionSugerida:'Cerrar seguimiento sin acciones adicionales.',
+  devolucionTexto:'Se destacó el resultado en la devolución del 6 de julio.'},
+ {id:'m8',rep:'Hernán Soto',canal:'Chat',fecha:'02 Jul',resultado:74,estado:'cerrado',
+  criterios:[{n:'Diagnóstico',v:'Cumple'},{n:'Registro',v:'No cumple'},{n:'Cierre',v:'Cumple parcial'}],
+  fortalezas:['Buen manejo del reclamo inicial'],oportunidades:['Registro incompleto'],
+  comentarioAnalista:'Seguimiento cerrado tras devolución y confirmación de mejoras.',
+  evidencia:'Chat #TC-88012',accionSugerida:'Sin acciones adicionales por el momento.',
+  devolucionTexto:'Devolución realizada el 3 de julio, con foco en registro.',
+  cierreTexto:'Cerrado el 5 de julio.'}
+];
+
+let teamLog=[
+ {fecha:'12 Jul 2026',texto:'Seguimiento con Hernán Soto cerrado tras confirmar mejora en registro.'},
+ {fecha:'06 Jul 2026',texto:'Devolución realizada a Gabriela Núñez, destacando el resultado del período.'},
+ {fecha:'01 Jul 2026',texto:'Reunión de equipo: foco en registro y validación de datos para el próximo período.'}
+];
+
+let repMonitoreos=[
+ {id:'r1',fecha:'12 Jul',canal:'Llamada',puntuacion:70,estado:'nuevo',confirmado:false,
+  criterios:[{n:'Apertura',v:'Cumple'},{n:'Validación de datos',v:'No cumple'},{n:'Cierre',v:'Cumple parcial'}],
+  correcto:['Buena contención emocional del cliente','Tono profesional'],
+  oportunidades:['Validar datos antes de resolver el reclamo','Confirmar conformidad del cliente al cerrar'],
+  comentarioCalidad:'La atención es cordial, pero falta validar datos antes de avanzar con la resolución.',
+  devolucionLider:'',acciones:['Validar datos antes de resolver el reclamo','Confirmar conformidad al cerrar la gestión']},
+ {id:'r2',fecha:'08 Jul',canal:'Chat',puntuacion:88,estado:'pendiente_lectura',confirmado:false,
+  criterios:[{n:'Documentación',v:'Cumple'},{n:'Resolución',v:'Cumple'},{n:'Personalización',v:'Cumple parcial'}],
+  correcto:['Documentación completa','Resolución en primer contacto'],
+  oportunidades:['Personalizar más la respuesta al cliente'],
+  comentarioCalidad:'Muy buen nivel general, con espacio de mejora en personalización del trato.',
+  devolucionLider:'Excelente gestión. Te propongo trabajar en personalizar más las respuestas frecuentes.',
+  acciones:['Incorporar el nombre del cliente y detalles del caso en las respuestas']},
+ {id:'r3',fecha:'01 Jul',canal:'Llamada',puntuacion:60,estado:'feedback_pendiente',confirmado:false,
+  criterios:[{n:'Diagnóstico',v:'Cumple parcial'},{n:'Registro',v:'No cumple'},{n:'Cierre',v:'No cumple'}],
+  correcto:['Buen tiempo de atención'],
+  oportunidades:['Registrar el motivo del reclamo con mayor detalle','Confirmar próximos pasos antes de cerrar'],
+  comentarioCalidad:'Se detectan oportunidades relevantes en registro y cierre de la gestión.',
+  devolucionLider:'Charlemos sobre cómo estructurar el registro del reclamo para evitar reincidencia.',
+  acciones:['Completar el registro con motivo, causa y próximos pasos','Confirmar conformidad del cliente antes de cerrar']},
+ {id:'r4',fecha:'20 Jun',canal:'Email',puntuacion:92,estado:'revisado',confirmado:true,fechaConfirmacion:'21 Jun 2026',
+  criterios:[{n:'Claridad',v:'Cumple'},{n:'Tiempo de respuesta',v:'Cumple'}],
+  correcto:['Respuesta completa y clara','Tiempos dentro de SLA'],
+  oportunidades:['Ninguna relevante en este período'],
+  comentarioCalidad:'Muy buen resultado, gestión prolija de principio a fin.',
+  devolucionLider:'Gran trabajo. Seguí así.',acciones:['Mantener el estándar actual']},
+ {id:'r5',fecha:'10 Jun',canal:'Llamada',puntuacion:77,estado:'cerrado',confirmado:true,fechaConfirmacion:'12 Jun 2026',
+  criterios:[{n:'Diagnóstico',v:'Cumple'},{n:'Cierre',v:'Cumple parcial'}],
+  correcto:['Buen diagnóstico inicial'],
+  oportunidades:['Reforzar el cierre con próximos pasos'],
+  comentarioCalidad:'Resultado dentro del objetivo, con una oportunidad puntual en el cierre.',
+  devolucionLider:'Devolución realizada y seguimiento cerrado tras confirmar la mejora.',
+  acciones:['Incorporar checklist de cierre en cada gestión']}
+];
+
+const analystNav=[{id:'workspace',label:'Workspace'},{id:'detail',label:'Explorar'},{id:'notebook',label:'Notebook'},{id:'publish',label:'Publicar'}];
+const leaderNav=[{id:'leaderPend',label:'Pendientes'},{id:'leaderMon',label:'Monitoreos'},{id:'leaderTeam',label:'Equipo'},{id:'leaderKpi',label:'Indicadores'}];
+const repNav=[{id:'repHome',label:'Mis monitoreos'},{id:'repEvol',label:'Evolución'},{id:'repFeedback',label:'Feedback'}];
+
+/* ===================== Utilidades comunes ===================== */
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2400)}
-function copilot(q){if(!q)return;const chat=document.getElementById('chat');chat.innerHTML+='<div class="msg user">'+q+'</div>';let a='La lectura principal es que el indicador requiere separar causas operativas de desempeño atribuible al representante.';const s=q.toLowerCase();if(s.includes('resol'))a='La resolución cae 4 puntos vs mayo. El 68% de los casos no resueltos está asociado a causas operativas: demoras de backoffice, dependencias de sistemas o documentación pendiente.';if(s.includes('evid'))a='Agrupé 147 observaciones vinculadas a registro incompleto, falta de justificación de derivación y cierres sin próximos pasos claros.';if(s.includes('coaching'))a='Recomiendo un coaching focalizado en conductas observables: validar datos, documentar causa de no resolución y cerrar indicando próximo paso.';if(s.includes('resumen'))a='Resumen ejecutivo: la calidad mejora, pero la resolución cae por causas principalmente operativas. La acción recomendada es separar responsabilidad del asesor, reforzar registro y activar seguimiento de derivaciones.';chat.innerHTML+='<div class="msg bot">'+a+'</div>';chat.scrollTop=chat.scrollHeight;document.getElementById('ask').value=''}
+function openModal(id){document.getElementById(id).classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function openConceptual(title,text){document.getElementById('conceptTitle').textContent=title||'Funcionalidad representada en el prototipo';document.getElementById('conceptText').textContent=text;openModal('conceptModal')}
+
+function statusLabel(s){return {pendiente:'Pendiente de revisión',visualizado:'Visualizado',feedback_pendiente:'Feedback pendiente',feedback_realizado:'Feedback realizado',cerrado:'Cerrado',nuevo:'Nuevo',pendiente_lectura:'Pendiente de lectura',revisado:'Revisado'}[s]||s}
+function statusClass(s){return {pendiente:'status-pendiente',visualizado:'status-visualizado',feedback_pendiente:'status-feedback_pendiente',feedback_realizado:'status-feedback_realizado',cerrado:'status-cerrado',nuevo:'status-pendiente',pendiente_lectura:'status-visualizado',revisado:'status-feedback_realizado'}[s]||''}
+function statusBadge(s){return '<span class="status '+statusClass(s)+'">'+statusLabel(s)+'</span>'}
+
+/* ===================== Roles: navegación y contexto ===================== */
+function renderNav(role){
+  const nav=document.getElementById('mainNav');nav.innerHTML='';
+  const arr=role==='analyst'?analystNav:role==='leader'?leaderNav:repNav;
+  const fn=role==='analyst'?go:role==='leader'?goLeader:goRep;
+  arr.forEach((item,i)=>{
+    const b=document.createElement('button');
+    b.textContent=item.label;b.id='navBtn_'+item.id;
+    if(i===0)b.classList.add('active');
+    b.onclick=function(){fn(item.id,b)};
+    nav.appendChild(b);
+  });
+}
+function updateContext(role){
+  const chips=document.getElementById('contextChips');
+  const brand=document.getElementById('brandTag');
+  if(role==='analyst'){chips.innerHTML='<div class="chip">Telecom SMB</div><div class="chip">Junio 2026</div>';brand.textContent='Transformando auditorías en decisiones';}
+  else if(role==='leader'){chips.innerHTML='<div class="chip">Telecom SMB</div><div class="chip">Junio 2026</div><div class="chip">Equipo: 8 asesores</div>';brand.textContent='Gestioná devoluciones y seguimiento de tu equipo';}
+  else{chips.innerHTML='<div class="chip">Telecom SMB</div><div class="chip">Junio 2026</div><div class="chip">Elena Ruiz</div>';brand.textContent='Tu evolución y feedback de Calidad, en un solo lugar';}
+}
+const copilotConfig={
+  analyst:{greeting:'Estoy analizando Telecom SMB · Junio 2026 · foco Resolución.',
+    suggestions:[['¿Por qué cayó la resolución?','¿Por qué cayó la resolución?'],['Ver evidencia agrupada','Mostrame evidencia'],['Preparar coaching','Preparar coaching'],['Armar resumen ejecutivo','Armar resumen ejecutivo']],
+    initial:'Detecté que la resolución bajó, pero la mayor parte de la caída está asociada a causas operativas.'},
+  leader:{greeting:'Te ayudo a priorizar tu gestión de equipo y devoluciones pendientes.',
+    suggestions:[['¿Qué monitoreos tengo pendientes?','¿Qué monitoreos tengo pendientes?'],['¿Cómo viene mi equipo?','¿Cómo viene mi equipo este período?'],['Ayudame con una devolución','Ayudame a preparar una devolución'],['¿Qué debería priorizar hoy?','¿Qué debería priorizar hoy?']],
+    initial:'Tenés 6 gestiones pendientes. Te recomiendo empezar por los 3 monitoreos que todavía no visualizaste.'},
+  rep:{greeting:'Estoy para ayudarte a entender tu resultado y preparar tu próxima devolución.',
+    suggestions:[['¿Cómo viene mi resultado?','¿Cómo viene mi resultado?'],['¿Qué feedback tengo pendiente?','¿Qué feedback tengo pendiente?'],['¿Qué puedo mejorar?','¿Qué puedo mejorar?'],['¿Cuándo es mi próximo seguimiento?','¿Cuándo es mi próximo seguimiento?']],
+    initial:'Tu resultado general ronda el 78%, con mejora respecto al período anterior. Tenés feedback pendiente de revisar.'}
+};
+function updateCopilot(role){
+  const cfg=copilotConfig[role];
+  document.getElementById('copilotGreeting').textContent=cfg.greeting;
+  document.getElementById('copilotSuggestions').innerHTML=cfg.suggestions.map(s=>'<button class="suggestion" onclick="copilot('+JSON.stringify(s[1])+')">'+s[0]+'</button>').join('');
+  document.getElementById('chat').innerHTML='<div class="msg bot">'+cfg.initial+'</div>';
+}
+function setRole(role,btn){
+  currentRole=role;
+  document.querySelectorAll('.role-switch button').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');else{const b=document.querySelector('.role-switch button[data-role="'+role+'"]');if(b)b.classList.add('active');}
+  document.getElementById('analystRoot').classList.toggle('active',role==='analyst');
+  document.getElementById('leaderRoot').classList.toggle('active',role==='leader');
+  document.getElementById('repRoot').classList.toggle('active',role==='rep');
+  renderNav(role);updateContext(role);updateCopilot(role);
+}
+
+/* ===================== Analista (funciones originales, sin cambios de comportamiento) ===================== */
+function go(id,btn){const root=document.getElementById('analystRoot');root.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('#mainNav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active')}
+function goId(id){const root=document.getElementById('analystRoot');root.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');const map={workspace:0,detail:1,notebook:2,publish:3};document.querySelectorAll('#mainNav button').forEach(b=>b.classList.remove('active'));const b=document.querySelectorAll('#mainNav button')[map[id]];if(b)b.classList.add('active')}
+function openResolution(){goId('detail')}
+function openRegister(){toast('Insight de registro agregado al foco del análisis')}
+function openDigital(){toast('Fortaleza de canal digital guardada como referencia')}
+function saveNotebook(text){const list=document.getElementById('notebookList');if(list){const div=document.createElement('div');div.className='notebook-item';div.innerHTML='<b>'+text+'</b><p>Agregado desde el workspace actual.</p>';list.prepend(div)}toast('Agregado al Notebook')}
+
+/* ===================== Copilot (contextual por rol) ===================== */
+function copilot(q){
+  if(!q)return;
+  const chat=document.getElementById('chat');
+  chat.innerHTML+='<div class="msg user">'+q+'</div>';
+  let a='La lectura principal es que el indicador requiere separar causas operativas de desempeño atribuible al representante.';
+  const s=q.toLowerCase();
+  if(currentRole==='analyst'){
+    if(s.includes('resol'))a='La resolución cae 4 puntos vs mayo. El 68% de los casos no resueltos está asociado a causas operativas: demoras de backoffice, dependencias de sistemas o documentación pendiente.';
+    if(s.includes('evid'))a='Agrupé 147 observaciones vinculadas a registro incompleto, falta de justificación de derivación y cierres sin próximos pasos claros.';
+    if(s.includes('coaching'))a='Recomiendo un coaching focalizado en conductas observables: validar datos, documentar causa de no resolución y cerrar indicando próximo paso.';
+    if(s.includes('resumen'))a='Resumen ejecutivo: la calidad mejora, pero la resolución cae por causas principalmente operativas. La acción recomendada es separar responsabilidad del asesor, reforzar registro y activar seguimiento de derivaciones.';
+  }else if(currentRole==='leader'){
+    if(s.includes('pendient'))a='Tenés 3 monitoreos pendientes de revisión, 2 devoluciones pendientes y 1 feedback sin registrar. Te recomiendo empezar por los pendientes de revisión.';
+    else if(s.includes('equipo'))a='El resultado promedio del equipo está en torno al 80%. Carla Gómez y Gabriela Núñez están por encima del objetivo; hay dos representantes con oportunidades en registro.';
+    else if(s.includes('devoluc'))a='Para preparar una devolución, priorizá una fortaleza concreta, una oportunidad de mejora accionable y una acción acordada con fecha de seguimiento.';
+    else a='Te recomiendo revisar primero los monitoreos pendientes: es la condición para cerrar el período y registrar seguimiento.';
+  }else{
+    if(s.includes('result'))a='Tu resultado general ronda el 78%, con una mejora respecto al período anterior.';
+    else if(s.includes('feedback')||s.includes('pendient'))a='Tenés feedback pendiente de revisar en algunos monitoreos. Podés confirmarlo desde "Mis monitoreos".';
+    else if(s.includes('mejor'))a='Tus oportunidades de mejora están relacionadas con el registro de la gestión y la validación de datos antes del cierre.';
+    else if(s.includes('seguimiento'))a='Tu próximo seguimiento está agendado para el 22 de julio.';
+    else a='Puedo ayudarte a entender tu resultado, tu feedback pendiente o tus próximos pasos.';
+  }
+  chat.innerHTML+='<div class="msg bot">'+a+'</div>';
+  chat.scrollTop=chat.scrollHeight;
+  document.getElementById('ask').value='';
+}
+
+/* ===================== Líder ===================== */
+function goLeader(id,btn){const root=document.getElementById('leaderRoot');root.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('#mainNav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active')}
+
+function pendingCounts(){
+  const revision=leaderMonitoreos.filter(m=>m.estado==='pendiente').length;
+  const feedback=leaderMonitoreos.filter(m=>m.estado==='visualizado').length;
+  const devol=leaderMonitoreos.filter(m=>m.estado==='feedback_pendiente').length;
+  return {revision,feedback,devol,total:revision+feedback+devol};
+}
+
+function leaderRowHtml(m){
+  return '<div class="list-row"><div><div class="name">'+m.rep+'</div><div class="muted">'+m.canal+' · '+m.fecha+'</div></div><div><b>'+m.resultado+'%</b><div class="muted">Resultado</div></div>'+statusBadge(m.estado)+'<button class="btn secondary" onclick="openLeaderDetail(\''+m.id+'\')">Ver detalle</button></div>';
+}
+
+function renderLeaderPending(){
+  const c=pendingCounts();
+  document.getElementById('pendingTotalNum').textContent=c.total;
+  document.getElementById('cntRevision').textContent=c.revision;
+  document.getElementById('cntDevol').textContent=c.devol;
+  document.getElementById('cntFeedback').textContent=c.feedback;
+  const list=document.getElementById('leaderPendingList');
+  const pend=leaderMonitoreos.filter(m=>m.estado!=='feedback_realizado'&&m.estado!=='cerrado');
+  list.innerHTML=pend.length?pend.map(leaderRowHtml).join(''):'<div class="card"><p>No tenés gestiones pendientes. Estás al día con tu equipo.</p></div>';
+}
+
+let leaderMonFilter='todos';
+function filterLeaderMon(filter,btn){
+  leaderMonFilter=filter;
+  document.querySelectorAll('#leaderMonFilters button').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  renderLeaderMonAll();
+}
+function renderLeaderMonAll(){
+  const body=document.getElementById('leaderMonTableBody');
+  const rows=leaderMonitoreos.filter(m=>leaderMonFilter==='todos'||m.estado===leaderMonFilter);
+  body.innerHTML=rows.map(m=>'<tr><td>'+m.rep+'</td><td>'+m.canal+'</td><td>'+m.fecha+'</td><td>'+m.resultado+'%</td><td>'+statusBadge(m.estado)+'</td><td><button class="btn secondary" onclick="openLeaderDetail(\''+m.id+'\')">Ver detalle</button></td></tr>').join('');
+}
+
+function renderLeaderTeam(){
+  const roster={};
+  leaderMonitoreos.forEach(m=>{if(!roster[m.rep])roster[m.rep]={count:0,sum:0,last:m};roster[m.rep].count++;roster[m.rep].sum+=m.resultado;roster[m.rep].last=m;});
+  const el=document.getElementById('teamRoster');
+  el.innerHTML=Object.keys(roster).map(name=>{const r=roster[name];const avg=Math.round(r.sum/r.count);return '<div class="list-row"><div><div class="name">'+name+'</div><div class="muted">'+r.count+' monitoreo(s) en el período</div></div><div><b>'+avg+'%</b><div class="muted">Promedio</div></div>'+statusBadge(r.last.estado)+'<button class="btn secondary" onclick="openLeaderDetail(\''+r.last.id+'\')">Ver último</button></div>';}).join('');
+  const log=document.getElementById('teamLog');
+  log.innerHTML=teamLog.map(t=>'<div class="notebook-item"><b>'+t.fecha+'</b><p>'+t.texto+'</p></div>').join('');
+}
+
+function renderLeaderKpi(){
+  const avg=Math.round(leaderMonitoreos.reduce((a,m)=>a+m.resultado,0)/leaderMonitoreos.length);
+  document.getElementById('kpiAvg').textContent=avg+'%';
+  document.getElementById('kpiCerrados').textContent=leaderMonitoreos.filter(m=>m.estado==='cerrado').length;
+  document.getElementById('kpiFeedbackRealizado').textContent=leaderMonitoreos.filter(m=>m.estado==='feedback_realizado'||m.estado==='cerrado').length;
+}
+
+function renderAllLeader(){renderLeaderPending();renderLeaderMonAll();renderLeaderTeam();renderLeaderKpi();}
+
+function openLeaderDetail(id){
+  const m=leaderMonitoreos.find(x=>x.id===id);if(!m)return;
+  if(m.estado==='pendiente'){m.estado='visualizado';renderAllLeader();}
+  document.getElementById('leaderDetailBody').innerHTML=renderLeaderDetailHtml(m);
+  openModal('leaderDetailModal');
+}
+
+function renderLeaderDetailHtml(m){
+  let actionsHtml='';
+  if(m.estado==='visualizado'){
+    actionsHtml='<div class="modal-actions" style="justify-content:flex-start"><button class="btn primary" onclick="confirmarRevision(\''+m.id+'\')">Confirmar revisión del monitoreo</button></div>';
+  }else if(m.estado==='feedback_pendiente'){
+    actionsHtml='<div class="confirm-box"><label style="font-weight:850">Registrar devolución <span class="conceptual-tag" onclick="openConceptual(\'Persistencia de la devolución\',\'En la versión productiva, esta devolución se guardará de forma permanente y quedará vinculada al legajo del representante. En este prototipo se conserva únicamente durante la sesión.\')">Función conceptual</span></label><textarea class="devol-textarea" id="devolTxt_'+m.id+'" placeholder="Resumen de la devolución conversada con el representante..."></textarea><div class="modal-actions" style="justify-content:flex-start"><button class="btn primary" onclick="registrarDevolucion(\''+m.id+'\')">Registrar devolución</button></div></div>';
+  }else if(m.estado==='feedback_realizado'){
+    actionsHtml='<p style="color:var(--muted)">Devolución registrada: "'+(m.devolucionTexto||'Devolución realizada con el representante.')+'"</p><div class="modal-actions" style="justify-content:flex-start"><button class="btn primary" onclick="cerrarSeguimiento(\''+m.id+'\')">Cerrar seguimiento</button></div>';
+  }else if(m.estado==='cerrado'){
+    actionsHtml='<p style="color:var(--muted)">Seguimiento cerrado. '+(m.cierreTexto||'')+'</p>';
+  }
+  return ''+
+   '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">'+
+   '<div><div class="eyebrow">Monitoreo recibido desde Calidad</div><h2 style="margin:6px 0">'+m.rep+'</h2><p style="margin:0">'+m.canal+' · '+m.fecha+'</p></div>'+
+   '<button class="btn secondary" onclick="closeModal(\'leaderDetailModal\')">Cerrar</button></div>'+
+   '<div style="margin:14px 0">'+statusBadge(m.estado)+'</div>'+
+   '<div class="big-number" style="font-size:56px">'+m.resultado+'%</div>'+
+   '<h2>Criterios evaluados</h2><div class="criteria-list">'+m.criterios.map(c=>'<div class="criteria-row"><span>'+c.n+'</span><b>'+c.v+'</b></div>').join('')+'</div>'+
+   '<div class="two-col"><div><h2>Fortalezas</h2><div class="tag-list">'+(m.fortalezas.map(f=>'<span>'+f+'</span>').join('')||'<span>—</span>')+'</div></div>'+
+   '<div><h2>Oportunidades de mejora</h2><div class="tag-list">'+(m.oportunidades.map(f=>'<span>'+f+'</span>').join('')||'<span>—</span>')+'</div></div></div>'+
+   '<h2>Comentario del analista</h2><p>'+m.comentarioAnalista+'</p>'+
+   '<h2>Evidencia</h2><p><a href="javascript:void(0)" onclick="openConceptual(\'Funcionalidad representada en el prototipo\',\'En la versión productiva, esta sección permitirá consultar el detalle completo del monitoreo recibido desde EQA, registrar la devolución realizada y actualizar automáticamente su estado.\')" style="color:var(--cyan);font-weight:700">'+m.evidencia+'</a> <span class="conceptual-tag" onclick="openConceptual(\'Funcionalidad representada en el prototipo\',\'En la versión productiva, esta sección permitirá consultar el detalle completo del monitoreo recibido desde EQA, registrar la devolución realizada y actualizar automáticamente su estado.\')">Función conceptual</span></p>'+
+   '<h2>Acción sugerida</h2><p>'+m.accionSugerida+'</p>'+
+   actionsHtml;
+}
+
+function confirmarRevision(id){
+  const m=leaderMonitoreos.find(x=>x.id===id);if(!m)return;
+  m.estado='feedback_pendiente';toast('Revisión confirmada');renderAllLeader();
+  document.getElementById('leaderDetailBody').innerHTML=renderLeaderDetailHtml(m);
+}
+function registrarDevolucion(id){
+  const m=leaderMonitoreos.find(x=>x.id===id);if(!m)return;
+  const txt=document.getElementById('devolTxt_'+id);
+  m.devolucionTexto=(txt&&txt.value.trim())?txt.value.trim():'Devolución registrada con el representante.';
+  m.estado='feedback_realizado';toast('Devolución registrada');renderAllLeader();
+  document.getElementById('leaderDetailBody').innerHTML=renderLeaderDetailHtml(m);
+}
+function cerrarSeguimiento(id){
+  const m=leaderMonitoreos.find(x=>x.id===id);if(!m)return;
+  m.estado='cerrado';m.cierreTexto='Cerrado el '+new Date().toLocaleDateString('es-AR');
+  toast('Seguimiento cerrado');renderAllLeader();closeModal('leaderDetailModal');
+}
+
+function showBlocking(){openModal('blockModal')}
+function gatedAction(action){
+  const c=pendingCounts();
+  if(c.revision>0){showBlocking();return;}
+  const map={
+    'cerrar-periodo':['Cerrar el período','En la versión productiva, esta acción cerrará formalmente el período de calidad, bloqueando nuevas cargas y notificando a los líderes con pendientes abiertos.'],
+    'registrar-seguimiento':['Registrar seguimiento del equipo','En la versión productiva, esta acción registrará el seguimiento realizado con cada representante y actualizará el estado en el sistema de gestión de personas.'],
+    'asignar-coaching':['Asignar coaching','En la versión productiva, esta acción creará un plan de coaching formal vinculado al monitoreo, con seguimiento de cumplimiento y recordatorios automáticos.'],
+    'marcar-devolucion':['Marcar devolución como realizada','En la versión productiva, esta acción actualizará el estado de la devolución de forma masiva y notificará automáticamente a los representantes involucrados.'],
+    'reporte-seguimiento':['Generar reporte de seguimiento','En la versión productiva, esta acción generará un archivo descargable con el detalle de seguimiento del equipo para el período seleccionado.']
+  };
+  const info=map[action];if(info)openConceptual(info[0],info[1]);
+}
+function goRevisarPendientes(){
+  goLeader('leaderPend');
+  const first=leaderMonitoreos.find(m=>m.estado==='pendiente')||leaderMonitoreos.find(m=>m.estado==='visualizado'||m.estado==='feedback_pendiente');
+  if(first)openLeaderDetail(first.id);else toast('No hay monitoreos pendientes de revisión');
+}
+
+/* ===================== Representante ===================== */
+function goRep(id,btn){const root=document.getElementById('repRoot');root.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('#mainNav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active')}
+
+function repRowHtml(m){
+  return '<div class="list-row"><div><div class="name">'+m.canal+' · '+m.fecha+'</div><div class="muted">Monitoreo de calidad</div></div><div><b>'+m.puntuacion+'%</b><div class="muted">Puntuación</div></div>'+statusBadge(m.estado)+'<button class="btn secondary" onclick="openRepDetail(\''+m.id+'\')">Ver detalle</button></div>';
+}
+function renderRepList(){document.getElementById('repMonList').innerHTML=repMonitoreos.map(repRowHtml).join('')}
+
+function renderRepHome(){
+  const avg=Math.round(repMonitoreos.reduce((a,m)=>a+m.puntuacion,0)/repMonitoreos.length);
+  document.getElementById('repScoreBig').textContent=avg+'%';
+  document.getElementById('repScoreMetric').textContent=avg+'%';
+  document.getElementById('repMonCount').textContent=repMonitoreos.length;
+  document.getElementById('repPendCount').textContent=repMonitoreos.filter(m=>m.estado!=='revisado'&&m.estado!=='cerrado').length;
+  document.getElementById('repStrengths').innerHTML=['Buena contención emocional del cliente','Documentación completa','Resolución en primer contacto','Respuesta completa y clara'].map(s=>'<span>'+s+'</span>').join('');
+  document.getElementById('repOpportunities').innerHTML=['Validar datos antes de resolver','Registrar el motivo del reclamo con mayor detalle','Personalizar más la respuesta al cliente'].map(s=>'<span>'+s+'</span>').join('');
+  document.getElementById('repQaComment').textContent=repMonitoreos[0].comentarioCalidad;
+  const withFeedback=repMonitoreos.find(m=>m.devolucionLider);
+  document.getElementById('repLeaderFeedback').textContent=withFeedback?withFeedback.devolucionLider:'Tu líder todavía no registró una devolución.';
+  document.getElementById('repActions').innerHTML=repMonitoreos[2].acciones.map(a=>'<div class="action"><span>'+a+'</span></div>').join('');
+  renderRepList();
+}
+function renderRepEvol(){
+  document.getElementById('repEvolTimeline').innerHTML=repMonitoreos.slice().reverse().map(m=>'<div class="change"><b>'+m.fecha+'</b><div class="track"><span style="width:'+m.puntuacion+'%"></span></div><div class="delta">'+m.puntuacion+'%</div></div>').join('');
+}
+function renderRepFeedback(){
+  document.getElementById('repFeedbackList').innerHTML=repMonitoreos.filter(m=>m.devolucionLider).map(m=>'<div class="card notebook-item"><b>'+m.fecha+' · '+m.canal+'</b><p><b style="color:var(--text)">Calidad:</b> '+m.comentarioCalidad+'</p><p><b style="color:var(--text)">Líder:</b> '+m.devolucionLider+'</p></div>').join('');
+}
+
+function openRepDetail(id){
+  const m=repMonitoreos.find(x=>x.id===id);if(!m)return;
+  if(m.estado==='nuevo'||m.estado==='pendiente_lectura')m.estado='feedback_pendiente';
+  document.getElementById('repDetailBody').innerHTML=renderRepDetailHtml(m);
+  renderRepHome();
+  openModal('repDetailModal');
+}
+function renderRepDetailHtml(m){
+  const confirmBlock=m.confirmado?
+   '<div class="confirm-box"><label style="opacity:.75"><input type="checkbox" checked disabled>Confirmo que visualicé el monitoreo y recibí la devolución correspondiente.</label><p class="confirm-note">Confirmado el '+m.fechaConfirmacion+'. La confirmación registra la visualización del monitoreo y la recepción del feedback. No implica aceptación del resultado.</p><div class="modal-actions" style="justify-content:flex-start"><button class="btn secondary" onclick="openConceptual(\'Generación de archivos\',\'En la versión productiva, este botón generará una constancia descargable de la confirmación, con fecha, monitoreo y firma digital.\')">Descargar constancia</button></div></div>'
+   :'<div class="confirm-box"><label><input type="checkbox" id="repConfirmCheck_'+m.id+'">Confirmo que visualicé el monitoreo y recibí la devolución correspondiente.</label><p class="confirm-note">La confirmación registra la visualización del monitoreo y la recepción del feedback. No implica aceptación del resultado.</p><div class="modal-actions" style="justify-content:flex-start"><button class="btn primary" onclick="confirmVisualizacionRep(\''+m.id+'\')">Confirmar</button></div></div>';
+  return ''+
+   '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">'+
+   '<div><div class="eyebrow">Mi monitoreo</div><h2 style="margin:6px 0">'+m.canal+' · '+m.fecha+'</h2></div>'+
+   '<button class="btn secondary" onclick="closeModal(\'repDetailModal\')">Cerrar</button></div>'+
+   '<div style="margin:14px 0">'+statusBadge(m.estado)+'</div>'+
+   '<div class="big-number" style="font-size:56px">'+m.puntuacion+'%</div>'+
+   '<h2>Criterios evaluados</h2><div class="criteria-list">'+m.criterios.map(c=>'<div class="criteria-row"><span>'+c.n+'</span><b>'+c.v+'</b></div>').join('')+'</div>'+
+   '<div class="two-col"><div><h2>Qué se hizo correctamente</h2><div class="tag-list">'+m.correcto.map(f=>'<span>'+f+'</span>').join('')+'</div></div>'+
+   '<div><h2>Oportunidades detectadas</h2><div class="tag-list">'+m.oportunidades.map(f=>'<span>'+f+'</span>').join('')+'</div></div></div>'+
+   '<h2>Comentario de Calidad</h2><p>'+m.comentarioCalidad+'</p>'+
+   '<h2>Devolución del Líder</h2><p>'+(m.devolucionLider||'Tu líder todavía no registró la devolución de este monitoreo.')+'</p>'+
+   '<h2>Acciones acordadas</h2><div class="tag-list">'+m.acciones.map(f=>'<span>'+f+'</span>').join('')+'</div>'+
+   confirmBlock;
+}
+function confirmVisualizacionRep(id){
+  const m=repMonitoreos.find(x=>x.id===id);if(!m)return;
+  const chk=document.getElementById('repConfirmCheck_'+id);
+  if(chk&&!chk.checked){toast('Marcá la casilla para confirmar');return;}
+  m.estado='revisado';m.confirmado=true;m.fechaConfirmacion=new Date().toLocaleDateString('es-AR');
+  toast('Visualización confirmada');
+  renderRepHome();renderRepEvol();renderRepFeedback();
+  document.getElementById('repDetailBody').innerHTML=renderRepDetailHtml(m);
+}
+
+/* ===================== Onboarding: bienvenida + tour ===================== */
+let tourStep=0;let tourActive=false;let lastTourTarget=null;
+const tourSteps=[
+ {title:'Selector de rol',text:'Cambiá entre Analista, Líder y Representante cuando quieras. El contenido, las prioridades y las acciones se adaptan a cada perfil.',target:()=>'#roleSwitch'},
+ {title:'Contexto de cuenta y período',text:'La cuenta y el período analizado se mantienen siempre visibles, sin importar el rol activo.',target:()=>'#contextChips'},
+ {title:'Panel principal',text:'Cada rol tiene un panel principal con la información más relevante para su función: hallazgos para el Analista, pendientes para el Líder, resultado personal para el Representante.',
+  target:()=>currentRole==='analyst'?'#workspaceHero':currentRole==='leader'?'#leaderHero':'#repHero',
+  beforeShow:()=>{if(currentRole==='analyst')go('workspace',document.getElementById('navBtn_workspace'));else if(currentRole==='leader')goLeader('leaderPend',document.getElementById('navBtn_leaderPend'));else goRep('repHome',document.getElementById('navBtn_repHome'));}},
+ {title:'Hallazgos o pendientes',text:'Acá está lo más importante para actuar: hallazgos priorizados para el Analista, o gestiones pendientes para el Líder y el Representante.',
+  target:()=>currentRole==='analyst'?'#findingsGrid':currentRole==='leader'?'#pendingBreakdown':'#repMonList'},
+ {title:'Detalle de monitoreo',text:'Podés abrir el detalle completo de cualquier hallazgo o monitoreo: criterios evaluados, fortalezas, oportunidades y evidencia.',
+  target:()=>currentRole==='analyst'?'#insightCard1':currentRole==='leader'?'#leaderPendingList':'#repMonList'},
+ {title:'QA Copilot',text:'El asistente contextual te ayuda a interpretar resultados, preparar devoluciones y sugerir próximos pasos según tu rol.',target:()=>'#copilotPanel'},
+ {title:'Notebook / Publicar',text:'Guardá hallazgos y convertilos en informes o seguimiento: Notebook y Publicar para el Analista, Indicadores para el Líder, Feedback para el Representante.',
+  target:()=>currentRole==='analyst'?'#navBtn_notebook':currentRole==='leader'?'#navBtn_leaderKpi':'#navBtn_repFeedback'}
+];
+function checkOnboarding(){if(!localStorage.getItem(ONB_KEY))openModal('onbWelcome')}
+function skipOnboarding(){localStorage.setItem(ONB_KEY,'1');closeModal('onbWelcome')}
+function beginTourFromWelcome(){closeModal('onbWelcome');startTour(false)}
+function startTour(manual){
+  localStorage.setItem(ONB_KEY,'1');
+  tourActive=true;tourStep=0;
+  document.getElementById('onbOverlay').classList.add('show');
+  showTourStep(0);
+}
+function showTourStep(i){
+  const step=tourSteps[i];
+  if(lastTourTarget){lastTourTarget.classList.remove('tour-highlight');lastTourTarget=null;}
+  if(step.beforeShow)step.beforeShow();
+  setTimeout(()=>{
+    const sel=step.target();
+    const el=sel?document.querySelector(sel):null;
+    const tooltip=document.getElementById('onbTooltip');
+    document.getElementById('onbProgress').textContent='Paso '+(i+1)+' de '+tourSteps.length;
+    document.getElementById('onbTitle').textContent=step.title;
+    document.getElementById('onbText').textContent=step.text;
+    document.getElementById('onbDots').innerHTML=tourSteps.map((s,idx)=>'<span class="'+(idx===i?'on':'')+'"></span>').join('');
+    document.getElementById('onbPrevBtn').style.visibility=i===0?'hidden':'visible';
+    document.getElementById('onbNextBtn').textContent=i===tourSteps.length-1?'Finalizar':'Siguiente';
+    if(el){
+      el.classList.add('tour-highlight');lastTourTarget=el;
+      if(typeof el.scrollIntoView==='function')el.scrollIntoView({behavior:'smooth',block:'center'});
+      setTimeout(()=>positionTooltip(el,tooltip),180);
+    }else{
+      tooltip.style.top='50%';tooltip.style.left='50%';tooltip.style.transform='translate(-50%,-50%)';
+    }
+    tooltip.classList.add('show');
+  },60);
+}
+function positionTooltip(el,tooltip){
+  const r=el.getBoundingClientRect();
+  const tw=tooltip.offsetWidth||340,th=tooltip.offsetHeight||180;
+  let top=r.bottom+16,left=r.left;
+  if(top+th>window.innerHeight-16)top=Math.max(16,r.top-th-16);
+  if(left+tw>window.innerWidth-16)left=window.innerWidth-tw-16;
+  if(left<16)left=16;
+  tooltip.style.transform='none';
+  tooltip.style.top=top+'px';tooltip.style.left=left+'px';
+}
+function nextTourStep(){if(tourStep<tourSteps.length-1){tourStep++;showTourStep(tourStep);}else{finishTour();}}
+function prevTourStep(){if(tourStep>0){tourStep--;showTourStep(tourStep);}}
+function endTourUI(){
+  tourActive=false;
+  document.getElementById('onbOverlay').classList.remove('show');
+  document.getElementById('onbTooltip').classList.remove('show');
+  if(lastTourTarget){lastTourTarget.classList.remove('tour-highlight');lastTourTarget=null;}
+}
+function skipTour(){endTourUI();localStorage.setItem(ONB_KEY,'1')}
+function finishTour(){endTourUI();localStorage.setItem(ONB_KEY,'1');toast('Recorrido finalizado')}
+window.addEventListener('resize',()=>{if(tourActive&&lastTourTarget)positionTooltip(lastTourTarget,document.getElementById('onbTooltip'));});
+
+/* ===================== Inicialización ===================== */
+renderAllLeader();
+renderRepHome();renderRepEvol();renderRepFeedback();
+setRole('analyst');
+setTimeout(()=>{document.getElementById('loading').classList.add('hide');},2300);
+setTimeout(checkOnboarding,3000);
 </script>
 </body></html>
